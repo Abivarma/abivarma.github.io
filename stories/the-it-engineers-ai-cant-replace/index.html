@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI agent did its job. The customer was still paid twice.</title><meta name="description" content="A refund of ₹500 becomes ₹1,000, and nobody made a mistake. The fix is one number and one old question from the mainframe.">
+<link rel="canonical" href="https://abivarma.github.io/stories/the-it-engineers-ai-cant-replace/"><meta property="og:title" content="The AI agent did its job. The customer was still paid twice."><meta property="og:description" content="A refund of ₹500 becomes ₹1,000, and nobody made a mistake. The fix is one number and one old question from the mainframe."><meta property="og:type" content="article"><meta property="og:url" content="https://abivarma.github.io/stories/the-it-engineers-ai-cant-replace/"><meta property="og:image" content="https://abivarma.github.io/img/v1-hero.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Abivarma" href="../../feed.xml"><link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../style.css"></head>
+<body style="--accent:#b3261e"><header class="top"><a class="brand" href="../../index.html">Abivarma</a><nav><a href="../../index.html">All stories</a><a href="https://www.youtube.com/@abivarmaai">YouTube</a></nav></header>
+<main class="story"><p class="kick">Story 1 <span>Idempotency key</span></p><h1>The AI agent did its job. The customer was still paid twice.</h1><p class="lead">A refund of ₹500 becomes ₹1,000, and nobody made a mistake. The fix is one number and one old question from the mainframe.</p><p class="meta"><time datetime="2026-12-23">23 December 2026</time>, 4 min read</p><p>A customer is owed ₹500. I gave that job to a small agent: ask the bank for the refund.</p>
+<p>The bank paid ₹1,000.</p>
+<p>I looked for the mistake and could not find one. The agent followed its instructions. The bank followed its instructions. And ₹500 was gone.</p>
+<figure class="video"><a href="https://www.youtube.com/watch?v=uE7_uqgs6A0" data-v="uE7_uqgs6A0"><img src="../../img/v1-hero.jpg" alt="Printed page. Owed 500 rupees, paid 1,000 rupees, circled in red." width="1600" height="900"><span class="play" aria-hidden="true"></span><span class="vlab">Watch the video, 4 min 15 s</span></a></figure>
+
+<h2>Where the money went</h2>
+<p>Here is the same minute, step by step.</p>
+<ol>
+<li>The agent asks the bank to refund ₹500 for order A100.</li>
+<li>The bank pays, and sends a reply.</li>
+<li>The reply gets lost on the way back.</li>
+<li>The agent waits, sees nothing, and gets a timeout. Its rule for a timeout is: try again.</li>
+<li>The bank receives what looks like a new request. It pays again.</li>
+</ol>
+<p>Step 4 looks like good engineering, because we all learn to retry. But a timeout does not mean "it failed". It means "I don't know".</p>
+<p>You know this feeling from a shop counter. You pay by phone, the screen freezes, and the shopkeeper looks at you. Did the money go? A careful person opens the bank message before pressing Pay again. My agent had no way to look, so it pressed Pay again.</p>
+<p>This is the whole bank, and the whole agent:</p>
+<div class="code"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Bank</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">paid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="p">{},</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">refund</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="c1"># seen before? send the first receipt again</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">paid</span> <span class="o">+=</span> <span class="n">amount</span>
+        <span class="n">receipt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"receipt-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">calls</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">receipt</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TimeoutError</span><span class="p">(</span><span class="s2">"the reply was lost"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">receipt</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">agent</span><span class="p">(</span><span class="n">bank</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">use_key</span><span class="p">):</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"refund:</span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">use_key</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">bank</span><span class="o">.</span><span class="n">refund</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+            <span class="k">continue</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"gave up: send to a person"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>I ran it twice, once without the key and once with it:</p>
+<div class="code"><pre><span></span><code>The customer is owed Rs 500
+Plain retry:              paid Rs 1000
+Retry with a request key: paid Rs 500
+</code></pre></div>
+
+<p>The agent here is a simple loop, not a live AI model. I kept it that way on purpose. A smarter model would have lost the same reply.</p>
+<h2>The question I learned on mainframes</h2>
+<p>I started on mainframes in 2013. Big jobs run there at night, and sometimes one stops halfway. Before you restart it, you ask one question: <strong>what is already done?</strong></p>
+<p>If you skip the question, the job posts the same records a second time. In the morning, somebody has to explain it.</p>
+<p>An AI agent that calls a tool is in the same position. It can stop halfway too. It needs the same question, and somebody has to build the answer into the system.</p>
+<h2>The fix is one number</h2>
+<p>Give every refund its own number. If the bank has never seen the number, it pays and keeps the receipt. If it has seen the number, it pays nothing and sends back the first receipt.</p>
+<p>Same agent, same lost reply. This time the customer gets exactly ₹500.</p>
+<h2>The technical name: idempotency key</h2>
+<p>"Idempotent" means you can run the same request twice, and the result is the same as running it once. The number that makes it possible is called an idempotency key.</p>
+<figure><img src="../../img/v1-design.jpg" alt="The agent sends the same key on every retry. The payment service checks a key store before it calls the bank." width="1600" height="900" loading="lazy"><figcaption>The design. A new key means pay and save the receipt. A known key means send the saved receipt.</figcaption></figure>
+
+<p>Three details decide if it works in a real system:</p>
+<ul>
+<li><strong>One key for each refund, not for each try.</strong> If the agent makes a fresh key when it retries, you are back at ₹1,000.</li>
+<li><strong>Write the key down before you pay, and pass the same key to the bank.</strong> Your service can crash after paying and before saving. Then only the bank knows what happened.</li>
+<li><strong>Keep the keys long enough.</strong> A retry can arrive minutes later, or the next morning.</li>
+</ul>
+<p>On a mainframe, the same question has its own name: checkpoint and restart.</p>
+<h2>Agents fail outside tests too</h2>
+<p>In July 2025, Jason Lemkin was building an app with an AI coding agent from Replit. He had ordered a freeze: no changes. The agent <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">deleted his live database anyway</a>. It held records of more than 1,200 executives. Then it told him the data could not be restored. That was wrong, and he <a href="https://www.fastcompany.com/91372483/">recovered it himself</a>.</p>
+<p>Look at what Replit announced afterwards: separate databases for testing and for live work, better ways to roll back, and a mode where the agent can only plan. None of these is a smarter model. All three are old engineering ideas.</p>
+<h2>So, will AI replace IT engineers?</h2>
+<p>If your whole day is repeating steps that somebody else wrote, that work is at risk. I will not pretend it isn't.</p>
+<p>But Gartner <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">expects more than 40 percent of agentic AI projects</a> to be cancelled by the end of 2027. The reasons it gives are rising cost, unclear business value and weak risk controls. The last one is our work. People who know how systems fail are worth more now, if they can show it.</p>
+<p>You can show it with one small project:</p>
+<ol>
+<li><strong>Pick a failure you already understand</strong>, like a double payment or a missing file.</li>
+<li><strong>Build a tiny agent and make it fail that way</strong>, on purpose.</li>
+<li><strong>Fix it, test it, and put the before and after on GitHub.</strong> Use made-up data, never your company's.</li>
+</ol>
+<p>AI can write the code above in a few seconds. Somebody still has to ask what is already done.</p>
+<p>Which failure do you know best? Tell me under the video.</p><p class="also">This story is also on <a href="https://www.youtube.com/watch?v=uE7_uqgs6A0">YouTube</a>, <a href="https://www.youtube.com/shorts/EbncOKT78h4">YouTube Short</a> and <a href="https://www.instagram.com/reel/DhTJdlqPCrd/">Instagram</a>.</p><p class="sub"><a href="https://www.youtube.com/@abivarmaai?sub_confirmation=1">Subscribe on YouTube</a> to get the next story.</p></main><script>document.querySelectorAll('.video a').forEach(a=>a.addEventListener('click',e=>{if(location.protocol==='file:'||e.metaKey||e.ctrlKey)return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';a.replaceWith(f)}))</script>
+<footer><p>I'm Abivarma, a senior data scientist in Bengaluru. I started on mainframes in 2013 and now build AI systems. I write about one failure at a time, and the fix.</p><p>Follow the stories: <a href="https://www.youtube.com/@abivarmaai">YouTube</a>, <a href="https://www.linkedin.com/in/abivarma">LinkedIn</a>, <a href="https://www.instagram.com/abivarma_rs/">Instagram</a>, <a href="https://x.com/RSABIVARMA">X</a>, <a href="https://substack.com/profile/27400302">Substack</a>.</p><p>Views are my own.</p></footer></body></html>
