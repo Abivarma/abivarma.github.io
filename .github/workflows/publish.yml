@@ -45,5 +45,10 @@ jobs:
           git add publisher/done.json
           git diff --cached --quiet && exit 0
           git commit -m "Publisher: note what is out"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # somebody else may push in the same second: fetch, try again, and wait a little longer each time
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 3 + RANDOM % 5))
+          done
+          echo "::error::done.json could not be saved after 5 tries"
+          exit 1
