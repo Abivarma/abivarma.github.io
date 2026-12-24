@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 15
     env:
       DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-      BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+      BLUESKY_HANDLE: abivarma.bsky.social      # public, so it needs no secret; the saved secret held another name
       BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
