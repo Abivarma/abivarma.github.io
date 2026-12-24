@@ -1,0 +1,29 @@
+# Tells Bing, DuckDuckGo and the other IndexNow search engines about new or changed pages. No account is needed: the key file in this folder proves that the site is mine.
+name: Tell the search engines
+on:
+  push:
+    branches: [main]
+    paths: ["sitemap.xml", "stories/**", "index.html"]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait until the pages are online, then send the list
+        run: |
+          python3 - <<'PY'
+          import json,re,time,urllib.request,urllib.error,glob,os
+          key=os.path.basename(glob.glob('????????????????????????????????.txt')[0])[:-4]
+          urls=re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml').read())
+          for _ in range(20):
+              try:
+                  if urllib.request.urlopen(urls[-1],timeout=20).status==200 and urllib.request.urlopen(f'https://abivarma.github.io/{key}.txt',timeout=20).read().decode()==key:break
+              except urllib.error.URLError as e:print('not online yet',e)
+              time.sleep(15)
+          body=json.dumps(dict(host='abivarma.github.io',key=key,keyLocation=f'https://abivarma.github.io/{key}.txt',urlList=urls)).encode()
+          r=urllib.request.Request('https://api.indexnow.org/indexnow',body,{'Content-Type':'application/json; charset=utf-8'})
+          try:print('answer',urllib.request.urlopen(r,timeout=30).status,len(urls),'pages')
+          except urllib.error.HTTPError as e:print('answer',e.code,e.read()[:300]);raise SystemExit(1)
+          PY
