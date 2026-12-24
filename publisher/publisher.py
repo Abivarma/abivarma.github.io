@@ -11,6 +11,7 @@ What is out, and where, is written to done.json. A platform without its key is l
 
   python3 publisher.py            publish everything that is due
   python3 publisher.py --dry-run  show what would happen, send nothing
+  python3 publisher.py --check    try the keys: sign in and read, send nothing
 """
 import datetime, http.client, json, os, random, sys, time, urllib.error, urllib.request
 
@@ -67,6 +68,9 @@ class Devto:
     def __init__(self, env):
         self.h = {"api-key": env["DEVTO_API_KEY"], "Accept": "application/vnd.forem.api-v1+json"}
 
+    def who(self):
+        return "@" + call("GET", f"{self.base}/users/me", self.h).get("username", "?")
+
     def check(self, s, p):
         if p.get("ai") not in ("no_ai", "some_ai", "fully_autonomous"):
             raise ValueError("DEV asks how much AI was used: 'ai' must be no_ai, some_ai or fully_autonomous")
@@ -100,6 +104,10 @@ class Bluesky:
 
     def __init__(self, env):
         self.id, self.pw, self.s = env["BLUESKY_HANDLE"].lstrip("@"), env["BLUESKY_APP_PASSWORD"], None
+
+    def who(self):
+        self.login()
+        return "@" + self.s.get("handle", "?")
 
     def check(self, s, p):
         if len(p["text"]) > 300:
@@ -179,6 +187,20 @@ def deliver(site, s, p):
     return "failed", None, last
 
 
+def keys(env):
+    """Try every key once. Prints names of accounts, never a key."""
+    rows = []
+    for P in ALL:
+        gone = [k for k in P.needs if not env.get(k)]
+        try:
+            rows.append((P.name, "not connected, missing: " + ", ".join(gone) if gone else "signed in as " + P(env).who()))
+        except Refused as e:
+            rows.append((P.name, "the platform refused the key" if e.code in (400, 401, 403) else f"refused: {e.code}"))
+        except (Unsure, Busy) as e:
+            rows.append((P.name, f"no clear answer ({e})"))
+    return rows
+
+
 def due(p, now):
     return datetime.datetime.fromisoformat(p["after"]) <= now
 
@@ -215,6 +237,10 @@ def run(queue, memory, env, dry=False, now=None):
 
 
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        for name, text in keys(os.environ):
+            print(f"{name}: {text}")
+        sys.exit(0)
     mf = os.path.join(HERE, "done.json")
     memory = json.load(open(mf)) if os.path.exists(mf) else {}
     dry = "--dry-run" in sys.argv

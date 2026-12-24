@@ -33,6 +33,7 @@ class Fake(BaseHTTPRequestHandler):
             if f == "half":                                         # published, and the reply breaks off in the middle
                 self.send_response(201); self.send_header("Content-Length", "500"); self.end_headers(); self.wfile.write(b'{"id": 1'); self.wfile.flush(); return self.connection.shutdown(2)
             return self.answer(201, a)
+        if self.path == "/dev/users/me": return self.answer(200, {"username": "abivarma"})
         if "createSession" in self.path: return self.answer(200, {"accessJwt": "t", "did": "did:plc:x", "handle": "abivarma.bsky.social"})
         if "uploadBlob" in self.path: return self.answer(200, {"blob": {"$type": "blob", "ref": {"$link": "b"}, "mimeType": "image/jpeg", "size": n}})
         if "listRecords" in self.path: return self.answer(200, {"records": [{"uri": f"at://x/app.bsky.feed.post/{k}", "value": v} for k, v in RECORDS.items()]})
@@ -120,6 +121,11 @@ class Once(unittest.TestCase):
     def test_not_due_and_not_connected(self):
         s = json.loads(json.dumps(STORY)); s["platforms"]["devto"]["after"] = "2026-12-25T12:00:00+00:00"; self.write(s); rows, bad = self.go({"DEVTO_API_KEY": "k"})
         self.assertEqual([r[2] for r in rows], ["planned", "not connected"]); self.assertEqual((bad, len(ARTICLES), len(RECORDS)), (0, 0, 0))
+
+    def test_check_of_the_keys(self):
+        self.assertEqual(P.keys(KEYS), [("devto", "signed in as @abivarma"), ("bluesky", "signed in as @abivarma.bsky.social")])
+        FAULT.append(("createSession", 401)); self.assertEqual(P.keys({"BLUESKY_HANDLE": "a", "BLUESKY_APP_PASSWORD": "wrong"}), [("devto", "not connected, missing: DEVTO_API_KEY"), ("bluesky", "the platform refused the key")])
+        self.assertEqual((len(ARTICLES), len(RECORDS)), (0, 0))
 
     def test_dry_run_sends_nothing(self):
         self.go(dry=True); self.assertEqual((len(ARTICLES), len(RECORDS), self.mem["1"]), (0, 0, {}))

@@ -21,16 +21,19 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+      BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+      BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
       - name: Test first
         working-directory: publisher
         run: python3 -m unittest test_publisher
+      - name: Try the keys, send nothing
+        run: python3 publisher/publisher.py --check
       - name: Publish what is due
         env:
-          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: python3 publisher/publisher.py $DRY
       - name: Remember what is out
