@@ -22,6 +22,9 @@ RSS feed: https://abivarma.com/feed.xml
 - [AI Document Intelligence: Deal Registration](https://abivarma.com/work/document-intelligence/): Deal registrations arrive as e-mails, PDFs, spreadsheets, slides and pictures. The pipeline turns them into one governed record. A funnel of cheap checks decides which pictures are worth a look by the expensive vision model.
 - [M&A HR Policy Intelligence](https://abivarma.com/work/hr-policy-intelligence/): When one company buys another, somebody has to compare how both treat leave, benefits, pay and notice periods. We built the search around one tree of policy topics, so both sides can be compared branch by branch. IBM published it as a CIO white paper.
 
+## Practice kit
+- [The AI Failure Lab](https://abivarma.com/kit/): 12 failures of AI systems with the fix for each one, 10 notebooks and a 30-day plan, for engineers who want to move into AI work. Price: 399 rupees.
+
 ## Essays (with Markdown versions for AI agents)
 - [Commits Up 240%, Releases Up 30%: Where AI Coding Gains Go Missing](https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/index.md): Five failures between the agent and production, from self-grading evaluators to unread code, and the signal that exposes each one early. (Published 2026-12-02; HTML: https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/)
 - [The Replication Lag Trap: Why Your AI Agent Hallucinates on Phantom Data](https://abivarma.com/blog/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data/index.md): A lagging read replica can make an agent look like it's hallucinating. Route reads by risk, wait on the LSN, and make writes conditional. (Published 2026-11-16; HTML: https://abivarma.com/blog/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data/)
