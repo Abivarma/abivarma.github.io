@@ -1,0 +1,16 @@
+{
+ "no": 3,
+ "date": "2026-12-25",
+ "title": "The new version scored higher. Four of ten scanned pages broke.",
+ "summary": "87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you.",
+ "link": "https://abivarma.github.io/stories/when-87-is-worse-than-83/",
+ "video": "https://youtu.be/UXgkYiSlzaU",
+ "image": "https://abivarma.github.io/img/v05-hero.jpg",
+ "small_image": "https://abivarma.github.io/img/social/03.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2026-12-28T00:00:00+05:30",
+   "text": "87 is better than 83. So you release the new AI version.\n\nIn my made-up example, that breaks half of the scanned pages that used to work. The total never shows it.\n\nScore every group on its own. One bad group must be able to stop the release.\n\nViews are my own."
+  }
+ }
+}
