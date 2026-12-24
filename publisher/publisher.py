@@ -13,7 +13,7 @@ What is out, and where, is written to done.json. A platform without its key is l
   python3 publisher.py --dry-run  show what would happen, send nothing
   python3 publisher.py --check    try the keys: sign in and read, send nothing
 """
-import datetime, http.client, json, os, random, sys, time, urllib.error, urllib.request
+import datetime, http.client, json, os, random, re, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WAIT = float(os.environ.get("PUBLISHER_WAIT", "4"))      # seconds before the second try, doubled every time
@@ -33,7 +33,7 @@ class Refused(Exception):
 
     def __init__(self, code, text):
         super().__init__(f"{code} {text[:200]}")
-        self.code = code
+        self.code, self.text = code, text
 
 
 def call(method, url, headers=None, body=None, raw=False):
@@ -103,11 +103,17 @@ class Bluesky:
     base = os.environ.get("BLUESKY_URL", "https://bsky.social/xrpc")
 
     def __init__(self, env):
-        self.id, self.pw, self.s = env["BLUESKY_HANDLE"].lstrip("@"), env["BLUESKY_APP_PASSWORD"], None
+        name = env["BLUESKY_HANDLE"].strip().rstrip("/").split("/")[-1].lstrip("@").lower()      # also takes "@name" or the address of the profile
+        self.id = name if "." in name else name + ".bsky.social"
+        self.pw, self.s = env["BLUESKY_APP_PASSWORD"].strip(), None
 
     def who(self):
         self.login()
         return "@" + self.s.get("handle", "?")
+
+    def hint(self):      # what the keys look like, without showing them
+        ok = re.fullmatch(r"[a-z0-9]{4}(-[a-z0-9]{4}){3}", self.pw) is not None
+        return f"name has {len(self.id.split('.'))} parts, password {'looks like' if ok else 'does NOT look like'} an app password (xxxx-xxxx-xxxx-xxxx)"
 
     def check(self, s, p):
         if len(p["text"]) > 300:
@@ -195,7 +201,8 @@ def keys(env):
         try:
             rows.append((P.name, "not connected, missing: " + ", ".join(gone) if gone else "signed in as " + P(env).who()))
         except Refused as e:
-            rows.append((P.name, "the platform refused the key" if e.code in (400, 401, 403) else f"refused: {e.code}"))
+            why = re.search(r'"error":\s*"(\w+)"', e.text)
+            rows.append((P.name, f"the platform refused the key ({e.code} {why[1] if why else ''}); " + (P(env).hint() if hasattr(P, "hint") else "")))
         except (Unsure, Busy) as e:
             rows.append((P.name, f"no clear answer ({e})"))
     return rows

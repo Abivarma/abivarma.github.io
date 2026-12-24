@@ -115,6 +115,9 @@ class Once(unittest.TestCase):
     def test_key_is_fixed_and_valid(self):
         b = P.Bluesky(KEYS); self.assertEqual(b.key(STORY), b.key(dict(STORY))); self.assertRegex(b.key(STORY), r"^[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$"); self.assertNotEqual(b.key(STORY), b.key({**STORY, "no": 2}))
 
+    def test_name_in_every_form(self):
+        for n in ("abivarma", "@abivarma.bsky.social ", "https://bsky.app/profile/abivarma.bsky.social/", "Abivarma.bsky.social"): self.assertEqual(P.Bluesky({**KEYS, "BLUESKY_HANDLE": n}).id, "abivarma.bsky.social")
+
     def test_ai_label_is_required(self):
         s = json.loads(json.dumps(STORY)); del s["platforms"]["devto"]["ai"]; self.write(s); rows, bad = self.go(); self.assertEqual((bad, len(ARTICLES)), (1, 0))
 
@@ -124,7 +127,7 @@ class Once(unittest.TestCase):
 
     def test_check_of_the_keys(self):
         self.assertEqual(P.keys(KEYS), [("devto", "signed in as @abivarma"), ("bluesky", "signed in as @abivarma.bsky.social")])
-        FAULT.append(("createSession", 401)); self.assertEqual(P.keys({"BLUESKY_HANDLE": "a", "BLUESKY_APP_PASSWORD": "wrong"}), [("devto", "not connected, missing: DEVTO_API_KEY"), ("bluesky", "the platform refused the key")])
+        FAULT.append(("createSession", 401)); self.assertEqual(P.keys({"BLUESKY_HANDLE": "a", "BLUESKY_APP_PASSWORD": "wrong"}), [("devto", "not connected, missing: DEVTO_API_KEY"), ("bluesky", "the platform refused the key (401 fault); name has 3 parts, password does NOT look like an app password (xxxx-xxxx-xxxx-xxxx)")])
         self.assertEqual((len(ARTICLES), len(RECORDS)), (0, 0))
 
     def test_dry_run_sends_nothing(self):
