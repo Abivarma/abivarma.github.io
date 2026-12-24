@@ -1,0 +1,121 @@
+{
+ "version": "c7b9c3e0efb7dbbe",
+ "files": [
+  {
+   "key": "open/a/kit-cover.6d34f78664.webp",
+   "src": "f/6d34f7866433b591.webp",
+   "type": "image/webp",
+   "size": 99158,
+   "sha": "6d34f7866433b5914aa011517effa2e27a86cdce5e55e781fe710c4becf63f4b"
+  },
+  {
+   "key": "open/a/lab-board.5f9c201ed6.webp",
+   "src": "f/5f9c201ed639c72d.webp",
+   "type": "image/webp",
+   "size": 64562,
+   "sha": "5f9c201ed639c72d5c36a8ee3b177a69516ab22a187b5505ec39d339a04e35c0"
+  },
+  {
+   "key": "open/a/lab-plan.4f21afa943.webp",
+   "src": "f/4f21afa9437a146f.webp",
+   "type": "image/webp",
+   "size": 45284,
+   "sha": "4f21afa9437a146fa8ab901c3bfd1fe0c0604f7a5bd877a74ad8c69f94fa864e"
+  },
+  {
+   "key": "open/a/fail-07.b16d129d90.webp",
+   "src": "f/b16d129d90b9ccc3.webp",
+   "type": "image/webp",
+   "size": 42996,
+   "sha": "b16d129d90b9ccc361200b942b048831143621b92e4b815f19140e330cebc9e1"
+  },
+  {
+   "key": "open/a/fail-07-m.e4b51ae60a.webp",
+   "src": "f/e4b51ae60a831b80.webp",
+   "type": "image/webp",
+   "size": 43046,
+   "sha": "e4b51ae60a831b809e68b021827d8b373d9c3b9175aabc4d97b487394b871e29"
+  },
+  {
+   "key": "open/a/fail-09.828bea9e5f.webp",
+   "src": "f/828bea9e5ffd0f69.webp",
+   "type": "image/webp",
+   "size": 42620,
+   "sha": "828bea9e5ffd0f69de08b6c87ca3a2349a3cb03a7a017e68f00f7a28369a1e1f"
+  },
+  {
+   "key": "open/a/fail-09-m.71e0152535.webp",
+   "src": "f/71e01525356dcc6d.webp",
+   "type": "image/webp",
+   "size": 43446,
+   "sha": "71e01525356dcc6dcce30c4b770ad64839455e65b23347603d605ccc3d93960d"
+  },
+  {
+   "key": "open/a/fail-10.7fbc38b715.webp",
+   "src": "f/7fbc38b7158107e1.webp",
+   "type": "image/webp",
+   "size": 37568,
+   "sha": "7fbc38b7158107e171eff020d73984c566348acf665502564b20d07955e9d443"
+  },
+  {
+   "key": "open/a/fail-10-m.0e525afec5.webp",
+   "src": "f/0e525afec5ec114a.webp",
+   "type": "image/webp",
+   "size": 37712,
+   "sha": "0e525afec5ec114a02901434e9e8125f849ad67b3139ae699fdb965861e28d07"
+  },
+  {
+   "key": "open/a/og.98bf026329.jpg",
+   "src": "f/98bf02632934f1b4.jpg",
+   "type": "image/jpeg",
+   "size": 147801,
+   "sha": "98bf02632934f1b40161da84f3f34e5fbfbeb108ca68383b168f74030e3aa83e"
+  },
+  {
+   "key": "open/a/icon.f3d2eba117.svg",
+   "src": "f/f3d2eba117b07341.svg",
+   "type": "image/svg+xml",
+   "size": 233,
+   "sha": "f3d2eba117b0734125d0180f37e5a8fb2f027b67dc31c850138c3bad1587a14f"
+  },
+  {
+   "key": "open/a/archivo.e3a28eade2.woff2",
+   "src": "f/e3a28eade21a900c.woff2",
+   "type": "font/woff2",
+   "size": 90104,
+   "sha": "e3a28eade21a900c7155a247757f4b2834c07bb7ef07ad7efa55cebaac1e8f5e"
+  },
+  {
+   "key": "paid/guide.pdf",
+   "src": "f/bd5d7df4f97c4fd8.bin",
+   "type": "application/pdf",
+   "size": 2925734,
+   "sha": "bd5d7df4f97c4fd80a5eefc9687217e4766317dc3726941c993c7cf085678fac",
+   "sealed": true
+  },
+  {
+   "key": "paid/notebooks.zip",
+   "src": "f/10902f9e3edd57fd.bin",
+   "type": "application/zip",
+   "size": 41478,
+   "sha": "10902f9e3edd57fdc787efcc59027150db96ae5572b5bcba6feabfcb5d0b9d63",
+   "sealed": true
+  },
+  {
+   "key": "yours.html",
+   "src": "f/2010f9ac407a0957.html",
+   "type": "text/html; charset=utf-8",
+   "size": 7262,
+   "sha": "2010f9ac407a0957f52215ab015aa2089f19480a1c72c13703cc68fa874c4744",
+   "last": true
+  },
+  {
+   "key": "open/index.html",
+   "src": "f/6c99283d85cf7fed.html",
+   "type": "text/html; charset=utf-8",
+   "size": 12782,
+   "sha": "6c99283d85cf7fedf9ce9c41459f8d3177dc351262c0426c9e6595975562d85d",
+   "last": true
+  }
+ ]
+}
