@@ -113,7 +113,14 @@ class Bluesky:
 
     def hint(self):      # what the keys look like, without showing them
         ok = re.fullmatch(r"[a-z0-9]{4}(-[a-z0-9]{4}){3}", self.pw) is not None
-        return f"name has {len(self.id.split('.'))} parts, password {'looks like' if ok else 'does NOT look like'} an app password (xxxx-xxxx-xxxx-xxxx)"
+        try:
+            call("GET", f"{self.base}/com.atproto.identity.resolveHandle?handle={self.id}")
+            there = "the name exists on Bluesky"
+        except Refused:
+            there = "there is NO account with this name on Bluesky"
+        except (Unsure, Busy):
+            there = "could not look up the name"
+        return f"{there}, password {'looks like' if ok else 'does NOT look like'} an app password (xxxx-xxxx-xxxx-xxxx)"
 
     def check(self, s, p):
         if len(p["text"]) > 300:

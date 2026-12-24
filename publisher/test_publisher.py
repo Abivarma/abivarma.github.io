@@ -127,7 +127,7 @@ class Once(unittest.TestCase):
 
     def test_check_of_the_keys(self):
         self.assertEqual(P.keys(KEYS), [("devto", "signed in as @abivarma"), ("bluesky", "signed in as @abivarma.bsky.social")])
-        FAULT.append(("createSession", 401)); self.assertEqual(P.keys({"BLUESKY_HANDLE": "a", "BLUESKY_APP_PASSWORD": "wrong"}), [("devto", "not connected, missing: DEVTO_API_KEY"), ("bluesky", "the platform refused the key (401 fault); name has 3 parts, password does NOT look like an app password (xxxx-xxxx-xxxx-xxxx)")])
+        FAULT.append(("createSession", 401)); self.assertEqual(P.keys({"BLUESKY_HANDLE": "a", "BLUESKY_APP_PASSWORD": "wrong"}), [("devto", "not connected, missing: DEVTO_API_KEY"), ("bluesky", "the platform refused the key (401 fault); there is NO account with this name on Bluesky, password does NOT look like an app password (xxxx-xxxx-xxxx-xxxx)")])
         self.assertEqual((len(ARTICLES), len(RECORDS)), (0, 0))
 
     def test_dry_run_sends_nothing(self):
