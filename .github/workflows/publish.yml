@@ -1,0 +1,46 @@
+# Posts every new story on the connected platforms, once. The code and the reason are in publisher/publisher.py
+name: Publish stories
+on:
+  push:
+    branches: [main]
+    paths: ["publisher/**", ".github/workflows/publish.yml"]
+  schedule:
+    - cron: "47 3,9,13,16 * * *"   # 09:17, 15:17, 19:17 and 22:17 in India: posts that are planned for later, and second chances
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only show what would happen
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test first
+        working-directory: publisher
+        run: python3 -m unittest test_publisher
+      - name: Publish what is due
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python3 publisher/publisher.py $DRY
+      - name: Remember what is out
+        if: always()
+        run: |
+          [ -f publisher/done.json ] || exit 0
+          git config user.name "publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add publisher/done.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publisher: note what is out"
+          git pull --rebase origin main
+          git push origin HEAD:main
