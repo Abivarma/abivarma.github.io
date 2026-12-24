@@ -10,3 +10,6 @@ One approved story goes in. It comes out on every connected platform, once.
 
 The keys are GitHub Actions secrets: `DEVTO_API_KEY`, `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`. A platform without its key is left out.
 A new platform is one more small class with `find` and `post`.
+
+## Checking the keys
+Every push to this folder runs `publisher.py --check` first: it signs in on each platform and sends nothing. Last check after a new key: 25 December 2026.
