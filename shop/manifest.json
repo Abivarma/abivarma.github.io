@@ -1,5 +1,5 @@
 {
- "version": "1e96969923fe6971",
+ "version": "f2830564203cd199",
  "files": [
   {
    "key": "open/a/kit-cover.6d34f78664.webp",
@@ -99,6 +99,14 @@
    "type": "application/zip",
    "size": 41257,
    "sha": "1ef43517a22afffb62a3503a7bed7ded37e26412962a5250c512517756f20ad7",
+   "sealed": true
+  },
+  {
+   "key": "paid/practice.json",
+   "src": "f/742ad7695ff82a05.bin",
+   "type": "application/json",
+   "size": 33920,
+   "sha": "742ad7695ff82a0537434ffbe5620aa2d9f84d7bb6b0e493e9cd26615a3c1cb9",
    "sealed": true
   },
   {

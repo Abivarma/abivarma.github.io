@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free refund tool for AI agents that can’t pay twice (Python, MCP)</title>
+<meta name="description" content="Free Python code for AI agents: a refund tool with an idempotency guard inside. It works as an MCP server or without MCP. Try it on the page, then download it.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Abivarma"><meta property="og:url" content="https://abivarma.com/tools/refund-once/"><meta property="og:title" content="This refund tool can’t pay twice"><meta property="og:description" content="Free Python code for AI agents. Lose the answer on purpose, let the agent try again, and look at the money."><meta property="og:image" content="https://abivarma.com/tools/refund-once/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@RSABIVARMA">
+<meta name="theme-color" content="#12403d"><link rel="icon" href="/practice/icon.svg" type="image/svg+xml"><link rel="preload" href="/practice/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Refund tool that cannot pay twice","description":"An MCP server and a small Python module that let an AI agent pay a refund exactly once, also when the answer of the bank gets lost.","programmingLanguage":"Python","runtimePlatform":"Python 3.11 or newer","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"url":"https://abivarma.com/tools/refund-once/","datePublished":"2026-12-25","author":{"@type":"Person","name":"Abivarma R S","url":"https://abivarma.com/"}}</script>
+<style>
+@font-face{font-family:Archivo;font-weight:500 800;font-stretch:75% 125%;font-display:swap;src:url(/practice/archivo.woff2) format("woff2")}
+:root{--ink:#16191d;--soft:#525a63;--tint:#f3f5f6;--line:#d9dde1;--red:#b8391f;--green:#12403d;--ok:#12803d;--mint:#dcebe7;--gold:#e8a92e;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:500 1.125rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}.stage :focus-visible{outline-color:#fff}
+.w{max-width:1180px;margin:0 auto;padding-inline:1.5rem}section{padding-block:3.4rem}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:1.2rem 1.5rem}.brand{font-weight:800;font-size:1.25rem;font-stretch:112%;text-decoration:none}.top nav{display:flex;gap:1.4rem;font-size:1rem}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+h1,h2{text-wrap:balance}h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;font-weight:800;font-stretch:108%;letter-spacing:-.01em;margin:0 0 .8rem}
+.stage{background:var(--green);color:#fff;padding-block:2.8rem 3.2rem}.stage .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem;align-items:center}h1{font-size:clamp(2.4rem,4.4vw,3.9rem);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.02em;margin:0 0 1.1rem}.lead{color:var(--mint);font-size:1.25rem;line-height:1.5;margin:0 0 1.5rem;text-wrap:pretty}
+.btn{display:inline-block;font-size:1.2rem;font-weight:700;padding:.95rem 1.5rem;background:var(--gold);color:#17201f;border:0;border-radius:40px;text-decoration:none;line-height:1.2}.btn:hover{background:#ffc04a}.under{color:var(--mint);font-size:1.0625rem;margin:.9rem 0 0}
+.demo{background:#fff;color:var(--ink);border-radius:14px;padding:1.4rem 1.5rem 1.5rem;box-shadow:0 20px 60px #0006}.demo h2{font-size:1.35rem;margin:0 0 .2rem;letter-spacing:0}.demo>p{margin:0 0 1rem;color:var(--soft);line-height:1.45}.demo .go{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}.demo .btn{font-size:1.125rem;padding:.8rem 1.3rem}.demo .again{background:none;border:0;padding:.4rem 0;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.1rem}.side{border:1.5px solid var(--line);border-radius:10px;padding:.9rem 1rem 1rem;min-height:15.5rem}.side b{display:block;line-height:1.25}.sum{font-size:2.3rem;font-weight:800;font-stretch:108%;line-height:1.1;margin:.35rem 0 .5rem;color:var(--ok)}.bad .sum.over{color:var(--red)}.side ol{margin:0;padding:0;list-style:none;font-size:1rem;line-height:1.35}.side li{border-top:1px solid #e5e8ea;padding:.4rem 0}.side li.lost{color:var(--red)}
+.tint{background:var(--tint)}.big{font-size:1.25rem;line-height:1.5;max-width:46rem;margin:0 0 1.4rem;color:var(--soft);text-wrap:pretty}
+.rules{list-style:none;margin:1.4rem 0 0;padding:0;counter-reset:r;display:grid;gap:1.6rem 2.4rem;grid-template-columns:repeat(2,minmax(0,1fr))}.rules li{counter-increment:r;position:relative;padding-left:3.4rem}.rules li:before{content:counter(r);position:absolute;left:0;top:.05rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}.rules b{display:block;font-size:1.2rem;line-height:1.3}.rules span{color:var(--soft)}
+pre{background:#10201f;color:#e4f5ee;border-radius:12px;padding:1.2rem 1.3rem;overflow:auto;font:500 1rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 1.2rem}pre i{color:#8fb8ae;font-style:normal}code{font:500 .95em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eceff1;border-radius:4px;padding:.1rem .3rem}
+.half{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.6rem}.half h2{font-size:clamp(1.5rem,2.6vw,2rem)}table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:750;border-bottom:3px solid var(--green);padding:.5rem .8rem .5rem 0}td{border-bottom:1px solid var(--line);padding:.6rem .8rem .6rem 0;vertical-align:top;line-height:1.4}ul.no{margin:0;padding-left:1.15rem;display:grid;gap:.7rem}ul.no li::marker{color:var(--red)}
+.next .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem}.next h2{font-size:1.35rem;letter-spacing:0;border-top:5px solid var(--green);padding-top:.8rem;margin-bottom:.4rem}.next p{margin:0;color:var(--soft)}.next a{color:var(--ink);font-weight:650}
+footer{padding-block:2rem 3rem;color:var(--soft);font-size:1rem}footer p{margin:0 0 .6rem;max-width:52rem}
+@media(max-width:900px){.stage .w,.half,.rules,.next .w{grid-template-columns:minmax(0,1fr);gap:2rem}.rules{gap:1.4rem}}@media(max-width:640px){section{padding-block:2.6rem}.stage{padding-block:1.6rem 2.2rem}.top{padding-block:1rem}.top nav{gap:1.1rem}.demo{padding:1.1rem 1rem}.two{grid-template-columns:1fr 1fr;gap:.6rem}.side{padding:.7rem .7rem .8rem;min-height:17rem}.sum{font-size:1.75rem}.side ol{font-size:.95rem}.stage .btn{width:100%;text-align:center}pre{font-size:.9rem}}
+</style></head><body>
+<header class="top"><a class="brand" href="/">Abivarma</a><nav aria-label="Main"><a href="/">Interviewer</a><a href="/stories/">Stories</a><a href="/tools/">Tools</a><a href="/blog/">Essays</a></nav></header>
+<main>
+<section class="stage"><div class="w"><div><h1>This refund tool can’t pay twice.</h1><p class="lead">Free Python code for AI agents. The guard sits inside the tool that pays, so the agent can’t walk around it. It is an MCP server, and it also works without MCP.</p><a class="btn" href="#" title="The file comes with the release">Download the code (222 KB, ZIP)</a><p class="under">Free for everybody, also in companies (MIT licence).</p></div>
+<div class="demo"><h2>Try it: lose the answer</h2><p>The agent has to refund ₹500. The bank pays, but its answer gets lost on the way back.</p><div class="go"><button class="btn" id="pay" type="button">Send the refund</button><button class="again" id="reset" type="button" hidden>Start again</button></div>
+<div class="two" aria-live="polite"><div class="side bad"><b>A tool without a guard</b><div class="sum" id="s1">₹0</div><ol id="l1"></ol></div><div class="side"><b>This tool</b><div class="sum" id="s2">₹0</div><ol id="l2"></ol></div></div></div></div></section>
+
+<section class="w"><h2>What it does differently</h2><ol class="rules">
+<li><b>The guard is in the tool that pays.</b><span>An agent can forget to call a separate “check” tool. It can’t forget this one.</span></li>
+<li><b>The agent names only the case.</b><span>It never names the amount, and it never makes the key. The key comes from the case.</span></li>
+<li><b>Write first, then pay.</b><span>A line in a small table says “started” before the money moves. If the table can’t be written, nothing is paid.</span></li>
+<li><b>No answer is not a “no”.</b><span>The state is then “unknown”. The next call looks first, and it does not pay again.</span></li>
+<li><b>The second call gets the first receipt.</b><span>Not an error, because an agent tries to repair an error, perhaps with other values.</span></li>
+<li><b>If nobody can be sure, a person decides.</b><span>One function gives you the list of tries without a known end.</span></li></ol></section>
+
+<section class="tint"><div class="w half"><div><h2>Five lines in your own program</h2><pre>from once import Once
+
+once = Once()        <i># keeps its table in the file once.db</i>
+once.setup()
+answer = once.run("refund:R-1001", {"amount": 50000},
+                  do=pay, look_up=find_payment)
+print(answer.status, answer.receipt)</pre><p>The guard uses only Python’s standard library. SQLite is enough for one machine, PostgreSQL for many. The MCP server needs Python 3.11 and the package <code>mcp</code>.</p></div>
+<div><h2>Tested on 25 December 2026</h2><p>23 tests: forty calls at the same moment, a program that dies before and after the payment, a lost answer, a database that goes away in the middle. I also broke the guard on purpose in eleven places. The tests noticed all eleven.</p></div></div></section>
+
+<section class="w half"><div><h2>Which key?</h2><table><thead><tr><th>The agent wants to</th><th>Good key</th><th>Bad key</th></tr></thead><tbody><tr><td>pay a refund</td><td>the case number</td><td>a random number for every try</td></tr><tr><td>send an order mail</td><td>order number and kind of mail</td><td>the text of the mail</td></tr><tr><td>open a ticket</td><td>customer, problem and day</td><td>the time of the call</td></tr><tr><td>book a seat</td><td>traveller, flight and date</td><td>the number of the agent run</td></tr></tbody></table></div>
+<div><h2>When not to use it</h2><ul class="no"><li>The same thing may really happen twice, like two coffees. Then the key must say which coffee.</li><li>Your own code already makes a key that stays the same, and nobody tries again after a day. Then the key alone is enough.</li><li>It does not check if a refund is right. That is another gate.</li></ul></div></section>
+
+<section class="tint next"><div class="w"><div><h2>Can you explain it?</h2><p>“The reply gets lost. What do you do?” is a typical interview question for AI agent work. <a href="/#1">Say your answer aloud</a>, and an AI interviewer listens. Free.</p></div><div><h2>See it happen</h2><p>The story behind this tool is a <a href="/1/">short film with a write-up</a>: a refund that went out twice.</p></div><div><h2>19 more questions</h2><p>The <a href="/kit/?from=refund-tool">AI Agent Interview Kit</a> has 20 of these situations, each with three questions back and strong answers.</p></div></div></section>
+</main>
+<footer class="w"><p>You get the code as it is: no support, no promise of updates. Test it with your own system before real money moves. There is no login in the server, so keep it on your machine or inside your network. Views are my own.</p></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), rupees = n => '₹' + n.toLocaleString('en-IN'); let n = 0, a = 0;
+  const line = (id, t, lost) => { const li = document.createElement('li'); li.textContent = t; if (lost) li.className = 'lost'; $(id).append(li) };
+  $('pay').onclick = () => {
+    n++; a += 500; $('s1').textContent = rupees(a); $('s1').classList.toggle('over', a > 500); $('s2').textContent = '₹500';
+    if (n === 1) { line('l1', 'Try 1: paid. The answer is lost.', 1); line('l2', 'Try 1: “started” is written down. Paid. The answer is lost.', 1); $('pay').textContent = 'The agent tries again'; $('reset').hidden = false }
+    else { line('l1', `Try ${n}: paid again.`, 1); line('l2', n === 2 ? 'Try 2: it looks first and finds the payment. Here is the first receipt.' : `Try ${n}: already done. Same receipt.`) }
+    if (n >= 6) { $('pay').disabled = true; $('pay').style.opacity = .45 }
+  };
+  $('reset').onclick = () => { n = a = 0; $('s1').textContent = $('s2').textContent = '₹0'; $('s1').classList.remove('over'); $('l1').textContent = $('l2').textContent = ''; $('pay').textContent = 'Send the refund'; $('pay').disabled = false; $('pay').style.opacity = 1; $('reset').hidden = true; $('pay').focus() };
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9a790d69088743929a6c23741e71958f"}'></script>
+</body></html>
