@@ -1,5 +1,5 @@
 {
- "version": "8ed8a5fa883e4dca",
+ "version": "e171fc9aae73d649",
  "files": [
   {
    "key": "open/a/fail-09.828bea9e5f.webp",
@@ -44,18 +44,18 @@
    "sha": "b679fcfad7720a8da5f9a0006e495c00181dbf4622686941201e5abd895dcf23"
   },
   {
-   "key": "open/a/page-17.f9cd75996c.webp",
-   "src": "f/f9cd75996c31d8ce.webp",
+   "key": "open/a/page-17.7f72e0314f.webp",
+   "src": "f/7f72e0314fcaacb0.webp",
    "type": "image/webp",
-   "size": 100432,
-   "sha": "f9cd75996c31d8ced009aee4e0962109bb0a253cbd261fac91e083e47d77cd69"
+   "size": 102164,
+   "sha": "7f72e0314fcaacb0a4205b992dfc1ec108c00dc8b0fa2b1f5f7a0dd5d0ebda6b"
   },
   {
-   "key": "open/a/og-kit.4a75c7c974.jpg",
-   "src": "f/4a75c7c974ce015f.jpg",
+   "key": "open/a/og-kit.8a131ce2ba.jpg",
+   "src": "f/8a131ce2baa57487.jpg",
    "type": "image/jpeg",
-   "size": 138962,
-   "sha": "4a75c7c974ce015f2952b52d3a440d9b5da4d66760f8d899963308340b137207"
+   "size": 139254,
+   "sha": "8a131ce2baa5748749eb57d3709ed1c9360d272450a31d5832cc0227451f1462"
   },
   {
    "key": "open/a/copy.3d3db90be5.js",
@@ -80,18 +80,18 @@
   },
   {
    "key": "paid/guide.pdf",
-   "src": "f/a5b880c34fddf345.bin",
+   "src": "f/71bd426329abc359.bin",
    "type": "application/pdf",
-   "size": 3981121,
-   "sha": "a5b880c34fddf34521d96997d603b5e2fb847cde483b3039329fc78e29187d2a",
+   "size": 3981266,
+   "sha": "71bd426329abc359b9af7e258c1b07deb709e61a91d8f5fe335271989c3c8a66",
    "sealed": true
   },
   {
    "key": "paid/notebooks.zip",
-   "src": "f/46e59aed2c1a0993.bin",
+   "src": "f/ade549826f35ad41.bin",
    "type": "application/zip",
    "size": 52174,
-   "sha": "46e59aed2c1a0993e3f4e8954d80ac7a502efc237d0e220db33edf8e66446c87",
+   "sha": "ade549826f35ad41a4540dfc6dd197162b0a50e9492d97ff00559b79b62d67cb",
    "sealed": true
   },
   {
@@ -104,10 +104,10 @@
   },
   {
    "key": "paid/practice.json",
-   "src": "f/1d2b474f18641cba.bin",
+   "src": "f/6dc31017e0254f5b.bin",
    "type": "application/json",
-   "size": 33920,
-   "sha": "1d2b474f18641cba6c676501e7b93746d7bbb0c549e38ade0c95be867f0de11b",
+   "size": 33989,
+   "sha": "6dc31017e0254f5b7320b9e1f7e65b2d7577886df7b42ad860abfdde219beede",
    "sealed": true
   },
   {
@@ -121,10 +121,10 @@
   },
   {
    "key": "open/index.html",
-   "src": "f/0a3462d0be153a2e.html",
+   "src": "f/bcf5b6afc63678d9.html",
    "type": "text/html; charset=utf-8",
    "size": 21685,
-   "sha": "0a3462d0be153a2e31a4cd30264a4d6f6327ded9b166ef4be8485a859fc438da",
+   "sha": "bcf5b6afc63678d9ff40fb116e348983d6e4b5eba7a2299b28fc88dbda4642d4",
    "last": true
   }
  ]
