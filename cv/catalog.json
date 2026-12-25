@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-25",
+  "site": {
+    "name": "Abivarma R S",
+    "url": "https://abivarma.com",
+    "contact": "mailto:contact@abivarma.com",
+    "tagline": "How AI agents fail, and the fix: short films, plain-English essays, free tools and a practice kit."
+  },
+  "discovery": {
+    "llms_txt": "https://abivarma.com/llms.txt",
+    "llms_full_txt": "https://abivarma.com/llms-full.txt",
+    "rss_feed": "https://abivarma.com/feed.xml",
+    "sitemap": "https://abivarma.com/sitemap.xml",
+    "security_txt": "https://abivarma.com/.well-known/security.txt",
+    "stories": "https://abivarma.com/stories/"
+  },
+  "profiles": [
+    {
+      "name": "Substack",
+      "url": "https://abivarma.substack.com"
+    },
+    {
+      "name": "Medium",
+      "url": "https://abivarma.medium.com"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/abivarma"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/RSABIVARMA"
+    },
+    {
+      "name": "Threads",
+      "url": "https://www.threads.com/@abivarma"
+    },
+    {
+      "name": "Bluesky",
+      "url": "https://bsky.app/profile/abivarma.bsky.social"
+    },
+    {
+      "name": "dev.to",
+      "url": "https://dev.to/abivarma"
+    },
+    {
+      "name": "Hashnode",
+      "url": "https://ai-decoded.hashnode.dev"
+    }
+  ],
+  "tools_and_mcps": [
+    {
+      "id": "injection-guard",
+      "name": "Injection Guard",
+      "kind": "Web tool (free, runs in the browser)",
+      "status": "live",
+      "url": "https://abivarma.com/tools/injection-guard/",
+      "mcp_endpoint": null,
+      "summary": "Looks for hidden orders in a document before an AI reads it: overrides, invisible characters, encoded text, hidden HTML and text in picture data."
+    },
+    {
+      "id": "mcp-auditor",
+      "name": "MCP Tool-Surface Auditor",
+      "kind": "Web tool (free, runs in the browser)",
+      "status": "live",
+      "url": "https://abivarma.com/tools/mcp-auditor/",
+      "mcp_endpoint": null,
+      "summary": "Reads an MCP tools/list or an OpenAPI file and shows what the tool list costs in every turn, which tools look alike, and which ones can do harm without a check."
+    }
+  ],
+  "articles": [
+    {
+      "slug": "commits-up-240-releases-up-30-where-ai-coding-gains-go-missing",
+      "title": "Commits Up 240%, Releases Up 30%: Where AI Coding Gains Go Missing",
+      "subtitle": "Five failures between the agent and production, from self-grading evaluators to unread code, and the signal that exposes each one early.",
+      "date": "2026-12-02",
+      "tags": [
+        "Software Architecture",
+        "AI Engineering",
+        "Engineering Leadership",
+        "Software Development",
+        "Technical Debt"
+      ],
+      "read_minutes": 16,
+      "url": "https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/",
+      "markdown_url": "https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/index.md",
+      "canonical_url": "https://abivarma.medium.com/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing-3e1e0e3c343b",
+      "image": "https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/images/cover.png"
+    },
+    {
+      "slug": "the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data",
+      "title": "The Replication Lag Trap: Why Your AI Agent Hallucinates on Phantom Data",
+      "subtitle": "A lagging read replica can make an agent look like it's hallucinating. Route reads by risk, wait on the LSN, and make writes conditional.",
+      "date": "2026-11-16",
+      "tags": [
+        "Data Engineering",
+        "PostgreSQL",
+        "Distributed Systems",
+        "AI Agents",
+        "Software Architecture"
+      ],
+      "read_minutes": 15,
+      "url": "https://abivarma.com/blog/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data/",
+      "markdown_url": "https://abivarma.com/blog/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data-d19fee072790",
+      "image": "https://abivarma.com/blog/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data/images/cover-stale-read-path.png"
+    },
+    {
+      "slug": "let-the-llm-read-the-paperwork-not-make-the-decision",
+      "title": "Let the LLM Read the Paperwork, Not Make the Decision",
+      "subtitle": "For regulated eligibility checks on structured data, a tested rule in code wins, and the criterion is what an inconsistent answer costs.",
+      "date": "2026-11-16",
+      "tags": [
+        "Artificial Intelligence",
+        "Software Architecture",
+        "Software Engineering",
+        "LLM",
+        "Technology"
+      ],
+      "read_minutes": 15,
+      "url": "https://abivarma.com/blog/let-the-llm-read-the-paperwork-not-make-the-decision/",
+      "markdown_url": "https://abivarma.com/blog/let-the-llm-read-the-paperwork-not-make-the-decision/index.md",
+      "canonical_url": "https://pub.towardsai.net/let-the-llm-read-the-paperwork-not-make-the-decision-e52b71e22032",
+      "image": "https://abivarma.com/blog/let-the-llm-read-the-paperwork-not-make-the-decision/images/cover-decision-boundary.png"
+    },
+    {
+      "slug": "the-zombie-vector-trap-why-deleting-sql-rows-leaves-poison-in-your-ai",
+      "title": "The Zombie Vector Trap: Why Deleting SQL Rows Leaves Poison in Your AI",
+      "subtitle": "Postgres forgets a deleted row. Your vector index doesn't. How change data capture and delete flags keep RAG from quoting dead data.",
+      "date": "2026-11-13",
+      "tags": [
+        "Vector Database",
+        "Data Engineering",
+        "RAG",
+        "PostgreSQL",
+        "Software Architecture"
+      ],
+      "read_minutes": 15,
+      "url": "https://abivarma.com/blog/the-zombie-vector-trap-why-deleting-sql-rows-leaves-poison-in-your-ai/",
+      "markdown_url": "https://abivarma.com/blog/the-zombie-vector-trap-why-deleting-sql-rows-leaves-poison-in-your-ai/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-zombie-vector-trap-why-deleting-sql-rows-leaves-poison-in-your-ai-db8244f28f02",
+      "image": "https://abivarma.com/blog/the-zombie-vector-trap-why-deleting-sql-rows-leaves-poison-in-your-ai/images/01-cdc-vector-sync.png"
+    },
+    {
+      "slug": "the-semantic-debt-trap-why-ai-cannot-query-your-raw-data-lakehouse",
+      "title": "The Semantic Debt Trap: Why AI Cannot Query Your Raw Data Lakehouse",
+      "subtitle": "A lakehouse stores your data, not your metric definitions. What the text-to-SQL benchmarks show, and where a semantic layer still breaks.",
+      "date": "2026-11-11",
+      "tags": [
+        "Data Engineering",
+        "Data Architecture",
+        "Artificial Intelligence",
+        "Dbt",
+        "Analytics"
+      ],
+      "read_minutes": 16,
+      "url": "https://abivarma.com/blog/the-semantic-debt-trap-why-ai-cannot-query-your-raw-data-lakehouse/",
+      "markdown_url": "https://abivarma.com/blog/the-semantic-debt-trap-why-ai-cannot-query-your-raw-data-lakehouse/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-semantic-debt-trap-why-ai-cannot-query-your-raw-data-lakehouse-f3cdd1c48fa3",
+      "image": "https://abivarma.com/blog/the-semantic-debt-trap-why-ai-cannot-query-your-raw-data-lakehouse/images/01-three-tier-semantic-layer.png"
+    },
+    {
+      "slug": "the-contaminated-fuel-trap-when-ai-hallucinations-are-data-contract-failures",
+      "title": "The Contaminated Fuel Trap: When AI Hallucinations Are Data Contract Failures",
+      "subtitle": "A renamed column can pass every test and still feed your RAG pipeline the wrong number. DDIA's schema rules show where to stop it.",
+      "date": "2026-11-09",
+      "tags": [
+        "Data Engineering",
+        "Artificial Intelligence",
+        "Data Governance",
+        "Software Architecture",
+        "LLM"
+      ],
+      "read_minutes": 13,
+      "url": "https://abivarma.com/blog/the-contaminated-fuel-trap-when-ai-hallucinations-are-data-contract-failures/",
+      "markdown_url": "https://abivarma.com/blog/the-contaminated-fuel-trap-when-ai-hallucinations-are-data-contract-failures/index.md",
+      "canonical_url": "https://medium.com/towards-data-engineering/the-contaminated-fuel-trap-when-ai-hallucinations-are-data-contract-failures-55cca4d41377",
+      "image": "https://abivarma.com/blog/the-contaminated-fuel-trap-when-ai-hallucinations-are-data-contract-failures/images/01-contract-checks-pipeline.png"
+    },
+    {
+      "slug": "the-substrate-trap-why-enterprise-ai-use-outruns-its-ebit-impact",
+      "title": "The Substrate Trap: Why Enterprise AI Use Outruns Its EBIT Impact",
+      "subtitle": "Nearly nine in ten McKinsey respondents use AI regularly; 37% report any EBIT impact. Before funding more pilots, check the systems underneath.",
+      "date": "2026-11-06",
+      "tags": [
+        "Artificial Intelligence",
+        "Enterprise AI",
+        "Software Architecture",
+        "AI Strategy",
+        "Software Engineering"
+      ],
+      "read_minutes": 16,
+      "url": "https://abivarma.com/blog/the-substrate-trap-why-enterprise-ai-use-outruns-its-ebit-impact/",
+      "markdown_url": "https://abivarma.com/blog/the-substrate-trap-why-enterprise-ai-use-outruns-its-ebit-impact/index.md",
+      "canonical_url": "https://pub.towardsai.net/the-substrate-trap-why-enterprise-ai-use-outruns-its-ebit-impact-6de1f29e6606",
+      "image": "https://abivarma.com/blog/the-substrate-trap-why-enterprise-ai-use-outruns-its-ebit-impact/images/proposal-path.png"
+    },
+    {
+      "slug": "the-autonomous-loop-trap-when-compound-workflows-beat-agent-swarms",
+      "title": "The Autonomous Loop Trap: When Compound Workflows Beat Agent Swarms",
+      "subtitle": "A hypothetical chargeback swarm, rebuilt as a state machine with two model calls, shows when code should own control flow and where Anthropic still says agents fit.",
+      "date": "2026-11-05",
+      "tags": [
+        "Artificial Intelligence",
+        "AI Agents",
+        "Software Architecture",
+        "Software Engineering",
+        "Enterprise AI"
+      ],
+      "read_minutes": 16,
+      "url": "https://abivarma.com/blog/the-autonomous-loop-trap-when-compound-workflows-beat-agent-swarms/",
+      "markdown_url": "https://abivarma.com/blog/the-autonomous-loop-trap-when-compound-workflows-beat-agent-swarms/index.md",
+      "canonical_url": "https://aiadvances.org/the-autonomous-loop-trap-when-compound-workflows-beat-agent-swarms-e286483930ef",
+      "image": "https://abivarma.com/blog/the-autonomous-loop-trap-when-compound-workflows-beat-agent-swarms/images/cover-two-control-planes.png"
+    },
+    {
+      "slug": "the-polaroid-trap-why-vector-search-fails-at-multi-hop-enterprise-reasoning",
+      "title": "The Polaroid Trap: Why Vector Search Fails at Multi-Hop Enterprise Reasoning",
+      "subtitle": "If your internal RAG assistant answers questions that span contracts, suppliers and products, here is where plain vector retrieval loses the links, and how to test and fix it without graphing everything.",
+      "date": "2026-11-04",
+      "tags": [
+        "Data Engineering",
+        "Artificial Intelligence",
+        "Knowledge Graphs",
+        "Machine Learning",
+        "Software Architecture"
+      ],
+      "read_minutes": 10,
+      "url": "https://abivarma.com/blog/the-polaroid-trap-why-vector-search-fails-at-multi-hop-enterprise-reasoning/",
+      "markdown_url": "https://abivarma.com/blog/the-polaroid-trap-why-vector-search-fails-at-multi-hop-enterprise-reasoning/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-polaroid-trap-why-vector-search-fails-at-multi-hop-enterprise-reasoning-507dfeb19664",
+      "image": "https://abivarma.com/blog/the-polaroid-trap-why-vector-search-fails-at-multi-hop-enterprise-reasoning/images/chunks-vs-graph-path.png"
+    },
+    {
+      "slug": "the-swiss-army-knife-trap-why-wrapping-every-api-as-an-agent-tool-backfires",
+      "title": "The Swiss Army Knife Trap: Why Wrapping Every API as an Agent Tool Backfires",
+      "subtitle": "Thin 1:1 API wrappers push orchestration onto the model. Ousterhout's deep modules suggest a better shape for agent tools.",
+      "date": "2026-11-03",
+      "tags": [
+        "AI Agents",
+        "Software Engineering",
+        "Software Architecture",
+        "Model Context Protocol",
+        "LLM"
+      ],
+      "read_minutes": 13,
+      "url": "https://abivarma.com/blog/the-swiss-army-knife-trap-why-wrapping-every-api-as-an-agent-tool-backfires/",
+      "markdown_url": "https://abivarma.com/blog/the-swiss-army-knife-trap-why-wrapping-every-api-as-an-agent-tool-backfires/index.md",
+      "canonical_url": "https://aiadvances.org/the-swiss-army-knife-trap-why-wrapping-every-api-as-an-agent-tool-backfires-45c917478da4",
+      "image": "https://abivarma.com/blog/the-swiss-army-knife-trap-why-wrapping-every-api-as-an-agent-tool-backfires/images/01-shallow-vs-deep-tools.png"
+    },
+    {
+      "slug": "the-dropped-phone-line-why-ai-agent-tool-calls-are-distributed-transactions",
+      "title": "The Dropped Phone Line: Why AI Agent Tool Calls Are Distributed Transactions",
+      "subtitle": "A timeout doesn't tell an agent whether the refund ran. DDIA's answer: an idempotency key the gateway owns, not the model.",
+      "date": "2026-11-02",
+      "tags": [
+        "AI Agents",
+        "Distributed Systems",
+        "Software Architecture",
+        "Software Engineering",
+        "Model Context Protocol"
+      ],
+      "read_minutes": 15,
+      "url": "https://abivarma.com/blog/the-dropped-phone-line-why-ai-agent-tool-calls-are-distributed-transactions/",
+      "markdown_url": "https://abivarma.com/blog/the-dropped-phone-line-why-ai-agent-tool-calls-are-distributed-transactions/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-dropped-phone-line-why-ai-agent-tool-calls-are-distributed-transactions-7aa85d600d26",
+      "image": "https://abivarma.com/blog/the-dropped-phone-line-why-ai-agent-tool-calls-are-distributed-transactions/images/fig1-two-owners-of-retry.png"
+    },
+    {
+      "slug": "the-brick-factory-paradox-why-ai-code-generation-breaks-at-the-pull-request",
+      "title": "The Brick Factory Paradox: Why AI Code Generation Breaks at the Pull Request",
+      "subtitle": "Harvard researchers tracked 720,000 workers: AI agents lifted PRs 36%, resolved issues far less, and time from review to approval rose 56%.",
+      "date": "2026-11-01",
+      "tags": [
+        "Software Engineering",
+        "Developer Productivity",
+        "Code Review",
+        "Artificial Intelligence",
+        "Engineering Management"
+      ],
+      "read_minutes": 16,
+      "url": "https://abivarma.com/blog/the-brick-factory-paradox-why-ai-code-generation-breaks-at-the-pull-request/",
+      "markdown_url": "https://abivarma.com/blog/the-brick-factory-paradox-why-ai-code-generation-breaks-at-the-pull-request/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-brick-factory-paradox-why-ai-code-generation-breaks-at-the-pull-request-bf361cda2d3f",
+      "image": "https://abivarma.com/blog/the-brick-factory-paradox-why-ai-code-generation-breaks-at-the-pull-request/images/figure-1-review-bottleneck.png"
+    },
+    {
+      "slug": "the-grandmasters-scratchpad-why-ai-models-are-spending-30-seconds-thinking",
+      "title": "The Grandmaster's Scratchpad: Why AI Models Are Spending 30 Seconds Thinking",
+      "subtitle": "Extra thinking let a small model beat a 14× larger one on some MATH problems. Here's how it works, where it fails, and what it costs.",
+      "date": "2026-10-28",
+      "tags": [
+        "LLM",
+        "Reasoning Models",
+        "Test Time Compute",
+        "Reinforcement Learning",
+        "DeepSeek"
+      ],
+      "read_minutes": 15,
+      "url": "https://abivarma.com/blog/the-grandmasters-scratchpad-why-ai-models-are-spending-30-seconds-thinking/",
+      "markdown_url": "https://abivarma.com/blog/the-grandmasters-scratchpad-why-ai-models-are-spending-30-seconds-thinking/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-grandmasters-scratchpad-why-ai-models-are-spending-30-seconds-thinking-73b763c790f7",
+      "image": "https://abivarma.com/blog/the-grandmasters-scratchpad-why-ai-models-are-spending-30-seconds-thinking/images/01-buzzer-vs-scratchpad.png"
+    },
+    {
+      "slug": "the-green-pipeline-lie-why-semantic-drift-breaks-your-company",
+      "title": "The Green Pipeline Lie: Why Semantic Drift Breaks Your Company",
+      "subtitle": "When data pipelines are 100% green but business decisions are catastrophically wrong — and how to catch silent definition changes in AI agents",
+      "date": "2026-10-27",
+      "tags": [
+        "data-engineering",
+        "ai-agents",
+        "data-governance",
+        "semantic-drift",
+        "enterprise-ai"
+      ],
+      "read_minutes": 11,
+      "url": "https://abivarma.com/blog/the-green-pipeline-lie-why-semantic-drift-breaks-your-company/",
+      "markdown_url": "https://abivarma.com/blog/the-green-pipeline-lie-why-semantic-drift-breaks-your-company/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-green-pipeline-lie-why-semantic-drift-breaks-your-company-f83e8d7aa0cc",
+      "image": "https://abivarma.com/blog/the-green-pipeline-lie-why-semantic-drift-breaks-your-company/images/semantic-drift-editorial-v2.png"
+    },
+    {
+      "slug": "the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13",
+      "title": "The 82% Re-Reading Tax: Why Your AI Agent Bill Exploded by 13×",
+      "subtitle": "Inside the silent architecture flaw that turns enterprise AI margins upside down—and why your instinct to trim context makes it worse.",
+      "date": "2026-10-26",
+      "tags": [
+        "ai-agents",
+        "enterprise-ai",
+        "finops",
+        "llm-architecture",
+        "model-context-protocol"
+      ],
+      "read_minutes": 11,
+      "url": "https://abivarma.com/blog/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13/",
+      "markdown_url": "https://abivarma.com/blog/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13/index.md",
+      "canonical_url": "https://abivarma.medium.com/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13-8ccc731b48c2",
+      "image": "https://abivarma.com/blog/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13/images/01-amnesiac-chauffeur.png"
+    },
+    {
+      "slug": "stop-letting-ai-agents-write-raw-sql-for-your-business-kpis",
+      "title": "Stop Letting AI Agents Write Raw SQL for Your Business KPIs",
+      "subtitle": "What dbt’s 2026 benchmark shows about semantic layers, query accuracy, and the limits of deterministic SQL.",
+      "date": "2026-10-24",
+      "tags": [
+        "Data Engineering",
+        "Artificial Intelligence",
+        "AI Agents",
+        "Data Governance",
+        "Analytics"
+      ],
+      "read_minutes": 9,
+      "url": "https://abivarma.com/blog/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis/",
+      "markdown_url": "https://abivarma.com/blog/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis/index.md",
+      "canonical_url": "https://abivarma.medium.com/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis-3f6a720b1ac3",
+      "image": "https://abivarma.com/blog/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis/images/cover.png"
+    }
+  ]
+}
