@@ -1,6 +1,6 @@
 # Abivarma R S — Applied AI Architecture
 
-> Plain-English, diagram-first essays, certification guides, and upcoming micro-SaaS/MCP services on placing AI in the right layer of existing enterprise systems — where deterministic code, data contracts, semantic layers, RAG, MCP tools, and human gates each belong.
+> Plain-English, diagram-first essays, and free tools on placing AI in the right layer of existing enterprise systems — where deterministic code, data contracts, semantic layers, RAG, MCP tools, and human gates each belong.
 
 Author: Abivarma R S (Bengaluru, India) · Contact: contact@abivarma.com
 Full text digest for agents: https://abivarma.com/llms-full.txt
@@ -8,19 +8,14 @@ Machine-readable catalog: https://abivarma.com/catalog.json
 RSS feed: https://abivarma.com/feed.xml
 
 ## Core Pages
-- [Home / Profile](https://abivarma.com/): Biography, career timeline, awards, certifications, and core architecture capabilities.
+- [AI agent interview questions](https://abivarma.com/interview/): 12 questions, the weak answer, the answer for 30 seconds, and what the interviewer asks next.
+- [Stories: how AI agents fail, and the fix](https://abivarma.com/stories/): short stories with code, diagrams and films.
+- [The practice kit](https://abivarma.com/kit/): a guide, 10 notebooks and a 30-day plan, 399 rupees.
 - [Applied AI Architecture Blog](https://abivarma.com/blog/): 16 long-form essays with original diagrams and Markdown twins.
-- [Tools & Planned MCP Services](https://abivarma.com/tools/): Micro-SaaS utilities and upcoming agent-callable MCP endpoints.
+- [Free tools](https://abivarma.com/tools/): small tools that run in your browser.
 - [Certification & Field Guides](https://abivarma.com/guides/): Structured exam prep and plain-English architecture notes.
 - [Resources & Checklists](https://abivarma.com/resources/): Reusable architecture checklists and starter kits.
 
-## Projects (problem, architecture, decisions)
-- [Slack AI GTM Decision Assistant](https://abivarma.com/work/slack-gtm-assistant/): Sellers ask in the chat they already use. The assistant reads the sales data through MCP connectors and answers with a structured quote and a proposal that can go to the client.
-- [Enterprise License Agreement (ELA) Deal Assistant](https://abivarma.com/work/ela-deal-assistant/): Preparing an enterprise licence agreement takes two kinds of knowledge: the market outside, and the discount policy inside. Each has its own sub-agent. Confidential values are replaced before the model sees the text, and put back afterwards.
-- [Contract & Procurement Compliance Platform](https://abivarma.com/work/contract-compliance-platform/): A pipeline on watsonx.ai turns contract clauses into structured records, scores the risk and sends each contract to the right review. Every decision goes into a log that nobody can change afterwards.
-- [Global Sales Quota Index Engine](https://abivarma.com/work/quota-index-engine/): A deterministic Python engine splits the sales quota over 4 geographies and 12 budget sets, reconciles to the cent, and explains every figure in plain English. I tested a gradient-boosted model against it. The rules won.
-- [AI Document Intelligence: Deal Registration](https://abivarma.com/work/document-intelligence/): Deal registrations arrive as e-mails, PDFs, spreadsheets, slides and pictures. The pipeline turns them into one governed record. A funnel of cheap checks decides which pictures are worth a look by the expensive vision model.
-- [M&A HR Policy Intelligence](https://abivarma.com/work/hr-policy-intelligence/): When one company buys another, somebody has to compare how both treat leave, benefits, pay and notice periods. We built the search around one tree of policy topics, so both sides can be compared branch by branch. IBM published it as a CIO white paper.
 
 ## Practice kit
 - [The AI Failure Lab](https://abivarma.com/kit/): 12 failures of AI systems with the fix for each one, 10 notebooks and a 30-day plan, for engineers who want to move into AI work. Price: 399 rupees.

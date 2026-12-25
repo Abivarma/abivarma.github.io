@@ -1,5 +1,5 @@
 {
- "version": "e890dd41b4aa3c6b",
+ "version": "1e96969923fe6971",
  "files": [
   {
    "key": "open/a/kit-cover.6d34f78664.webp",
@@ -111,10 +111,10 @@
   },
   {
    "key": "open/index.html",
-   "src": "f/6c99283d85cf7fed.html",
+   "src": "f/a5ea3f88612df81c.html",
    "type": "text/html; charset=utf-8",
-   "size": 12782,
-   "sha": "6c99283d85cf7fedf9ce9c41459f8d3177dc351262c0426c9e6595975562d85d",
+   "size": 12743,
+   "sha": "a5ea3f88612df81ca50427a01e7317a3e31c4c2c7e92603496284761a66bcbd8",
    "last": true
   }
  ]

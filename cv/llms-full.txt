@@ -2686,13 +2686,6 @@ Which metric would your team want governed first: revenue, retention, or somethi
 2. [Multishoring: dbt Summit 2026 and the Semantic Layer](https://multishoring.com/blog/semantic-layer-ai-infrastructure/). Secondary industry analysis used for governance context.
 3. [Monte Carlo: A discussion of the 2026 Gartner Data Observability Market Guide](https://montecarlo.ai/blog-what-2026-gartner-market-guide-for-data-observability-tools-means-for-your-data-and-ai-team-my-take). Vendor commentary used for observability context, not an independently inspected Gartner study.
 
-## Projects (problem, architecture, decisions)
-- [Slack AI GTM Decision Assistant](https://abivarma.com/work/slack-gtm-assistant/): Sellers ask in the chat they already use. The assistant reads the sales data through MCP connectors and answers with a structured quote and a proposal that can go to the client.
-- [Enterprise License Agreement (ELA) Deal Assistant](https://abivarma.com/work/ela-deal-assistant/): Preparing an enterprise licence agreement takes two kinds of knowledge: the market outside, and the discount policy inside. Each has its own sub-agent. Confidential values are replaced before the model sees the text, and put back afterwards.
-- [Contract & Procurement Compliance Platform](https://abivarma.com/work/contract-compliance-platform/): A pipeline on watsonx.ai turns contract clauses into structured records, scores the risk and sends each contract to the right review. Every decision goes into a log that nobody can change afterwards.
-- [Global Sales Quota Index Engine](https://abivarma.com/work/quota-index-engine/): A deterministic Python engine splits the sales quota over 4 geographies and 12 budget sets, reconciles to the cent, and explains every figure in plain English. I tested a gradient-boosted model against it. The rules won.
-- [AI Document Intelligence: Deal Registration](https://abivarma.com/work/document-intelligence/): Deal registrations arrive as e-mails, PDFs, spreadsheets, slides and pictures. The pipeline turns them into one governed record. A funnel of cheap checks decides which pictures are worth a look by the expensive vision model.
-- [M&A HR Policy Intelligence](https://abivarma.com/work/hr-policy-intelligence/): When one company buys another, somebody has to compare how both treat leave, benefits, pay and notice periods. We built the search around one tree of policy topics, so both sides can be compared branch by branch. IBM published it as a CIO white paper.
 
 ## Practice kit
 - [The AI Failure Lab](https://abivarma.com/kit/): 12 failures of AI systems with the fix for each one, 10 notebooks and a 30-day plan, for engineers who want to move into AI work. Price: 399 rupees.
