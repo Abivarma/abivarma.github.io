@@ -11,9 +11,10 @@ RSS feed: https://abivarma.com/feed.xml
 - [Practise an AI agent interview aloud](https://abivarma.com/): an AI asks one of 12 questions, listens for four ideas, quotes your own words as proof, and asks one question back. Free, no account, 10 answers a day.
 - [AI agent interview questions and answers](https://abivarma.com/ai-agent-interview-questions/): 12 scenarios with the weak answer, a strong answer for 30 seconds, and what the interviewer asks next.
 - [Stories: how AI agents fail, and the fix](https://abivarma.com/stories/): short stories with code, diagrams and films.
-- [The practice kit](https://abivarma.com/kit/): a guide, 10 notebooks and a 30-day plan, 399 rupees.
+- [AI Agent Interview Kit](https://abivarma.com/kit/): 20 scenario questions with strong answers, 60 follow-up questions with answers, more practice with the AI interviewer, and 10 notebooks. 399 rupees.
 - [Applied AI Architecture Blog](https://abivarma.com/blog/): 16 long-form essays with original diagrams and Markdown twins.
 - [Free tools](https://abivarma.com/tools/): small tools that run in your browser.
+- [Free refund tool for AI agents that cannot pay twice](https://abivarma.com/tools/refund-once/): Python code with an idempotency guard inside the tool, as an MCP server or without MCP, MIT licence.
 - [Certification & Field Guides](https://abivarma.com/guides/): Structured exam prep and plain-English architecture notes.
 - [Resources & Checklists](https://abivarma.com/resources/): Reusable architecture checklists and starter kits.
 
@@ -24,7 +25,7 @@ RSS feed: https://abivarma.com/feed.xml
 - [The AI agent did its job. The customer was still paid twice.](https://abivarma.com/stories/the-it-engineers-ai-cant-replace/): A refund of ₹500 becomes ₹1,000, and nobody made a mistake. The fix is one number and one old question from the mainframe. Technical name: Idempotency key.
 
 ## Practice kit
-- [The AI Failure Lab](https://abivarma.com/kit/): 12 failures of AI systems with the fix for each one, 10 notebooks and a 30-day plan, for engineers who want to move into AI work. Price: 399 rupees.
+- [AI Agent Interview Kit](https://abivarma.com/kit/): for engineers who prepare for an interview about AI agents. 20 scenario questions, each with the four ideas interviewers listen for, a typical weak answer, a strong answer for 30 seconds, and three follow-up questions with answers. With 50 answers a day with the AI interviewer, four spoken practice interviews for free ChatGPT or Gemini, 12 failures of AI systems with the fix, and 10 notebooks. Price: 399 rupees, one payment.
 
 ## Essays (with Markdown versions for AI agents)
 - [Commits Up 240%, Releases Up 30%: Where AI Coding Gains Go Missing](https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/index.md): Five failures between the agent and production, from self-grading evaluators to unread code, and the signal that exposes each one early. (Published 2026-12-02; HTML: https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/)
