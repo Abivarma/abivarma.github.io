@@ -1,5 +1,5 @@
 {
- "version": "e171fc9aae73d649",
+ "version": "125b98a7eb20d3e3",
  "files": [
   {
    "key": "open/a/fail-09.828bea9e5f.webp",
@@ -92,6 +92,14 @@
    "type": "application/zip",
    "size": 52174,
    "sha": "ade549826f35ad41a4540dfc6dd197162b0a50e9492d97ff00559b79b62d67cb",
+   "sealed": true
+  },
+  {
+   "key": "paid/customers.json",
+   "src": "f/d8d4c7d03871bdd8.bin",
+   "type": "application/json",
+   "size": 42697,
+   "sha": "d8d4c7d03871bdd89e5e571f72351b737b8379967467be5794920cf28e786c2c",
    "sealed": true
   },
   {
