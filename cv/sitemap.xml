@@ -1,123 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://abivarma.com/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/tools/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/guides/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/resources/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/let-the-llm-read-the-paperwork-not-make-the-decision/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-zombie-vector-trap-why-deleting-sql-rows-leaves-poison-in-your-ai/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-semantic-debt-trap-why-ai-cannot-query-your-raw-data-lakehouse/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-contaminated-fuel-trap-when-ai-hallucinations-are-data-contract-failures/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-substrate-trap-why-enterprise-ai-use-outruns-its-ebit-impact/</loc>
-    <lastmod>2026-11-06</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-autonomous-loop-trap-when-compound-workflows-beat-agent-swarms/</loc>
-    <lastmod>2026-11-05</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-polaroid-trap-why-vector-search-fails-at-multi-hop-enterprise-reasoning/</loc>
-    <lastmod>2026-11-04</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-swiss-army-knife-trap-why-wrapping-every-api-as-an-agent-tool-backfires/</loc>
-    <lastmod>2026-11-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-dropped-phone-line-why-ai-agent-tool-calls-are-distributed-transactions/</loc>
-    <lastmod>2026-11-02</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-brick-factory-paradox-why-ai-code-generation-breaks-at-the-pull-request/</loc>
-    <lastmod>2026-11-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-grandmasters-scratchpad-why-ai-models-are-spending-30-seconds-thinking/</loc>
-    <lastmod>2026-10-28</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-green-pipeline-lie-why-semantic-drift-breaks-your-company/</loc>
-    <lastmod>2026-10-27</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/blog/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis/</loc>
-    <lastmod>2026-10-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/kit/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/tools/injection-guard/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://abivarma.com/tools/mcp-auditor/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.8</priority>
-  </url>
+<url><loc>https://abivarma.com/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://abivarma.com/blog/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://abivarma.com/tools/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://abivarma.com/guides/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://abivarma.com/resources/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://abivarma.com/blog/commits-up-240-releases-up-30-where-ai-coding-gains-go-missing/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-replication-lag-trap-why-your-ai-agent-hallucinates-on-phantom-data/</loc><lastmod>2026-11-16</lastmod></url>
+<url><loc>https://abivarma.com/blog/let-the-llm-read-the-paperwork-not-make-the-decision/</loc><lastmod>2026-11-16</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-zombie-vector-trap-why-deleting-sql-rows-leaves-poison-in-your-ai/</loc><lastmod>2026-11-13</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-semantic-debt-trap-why-ai-cannot-query-your-raw-data-lakehouse/</loc><lastmod>2026-11-11</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-contaminated-fuel-trap-when-ai-hallucinations-are-data-contract-failures/</loc><lastmod>2026-11-09</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-substrate-trap-why-enterprise-ai-use-outruns-its-ebit-impact/</loc><lastmod>2026-11-06</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-autonomous-loop-trap-when-compound-workflows-beat-agent-swarms/</loc><lastmod>2026-11-05</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-polaroid-trap-why-vector-search-fails-at-multi-hop-enterprise-reasoning/</loc><lastmod>2026-11-04</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-swiss-army-knife-trap-why-wrapping-every-api-as-an-agent-tool-backfires/</loc><lastmod>2026-11-03</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-dropped-phone-line-why-ai-agent-tool-calls-are-distributed-transactions/</loc><lastmod>2026-11-02</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-brick-factory-paradox-why-ai-code-generation-breaks-at-the-pull-request/</loc><lastmod>2026-11-01</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-grandmasters-scratchpad-why-ai-models-are-spending-30-seconds-thinking/</loc><lastmod>2026-10-28</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-green-pipeline-lie-why-semantic-drift-breaks-your-company/</loc><lastmod>2026-10-27</lastmod></url>
+<url><loc>https://abivarma.com/blog/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13/</loc><lastmod>2026-10-26</lastmod></url>
+<url><loc>https://abivarma.com/blog/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis/</loc><lastmod>2026-10-24</lastmod></url>
+<url><loc>https://abivarma.com/kit/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://abivarma.com/tools/injection-guard/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://abivarma.com/tools/mcp-auditor/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://abivarma.com/stories/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://abivarma.com/ai-agent-interview-questions/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://abivarma.com/12-ways-ai-systems-fail/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://abivarma.com/stories/the-it-engineers-ai-cant-replace/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://abivarma.com/stories/45-minutes-460-million-dollars/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

@@ -9,7 +9,7 @@ RSS feed: https://abivarma.com/feed.xml
 
 ## Core Pages
 - [Practise an AI agent interview aloud](https://abivarma.com/): an AI asks one of 12 questions, listens for four ideas, quotes your own words as proof, and asks one question back. Free, no account, 10 answers a day.
-- [AI agent interview questions](https://abivarma.com/interview/): 12 questions, the weak answer, the answer for 30 seconds, and what the interviewer asks next.
+- [AI agent interview questions and answers](https://abivarma.com/ai-agent-interview-questions/): 12 scenarios with the weak answer, a strong answer for 30 seconds, and what the interviewer asks next.
 - [Stories: how AI agents fail, and the fix](https://abivarma.com/stories/): short stories with code, diagrams and films.
 - [The practice kit](https://abivarma.com/kit/): a guide, 10 notebooks and a 30-day plan, 399 rupees.
 - [Applied AI Architecture Blog](https://abivarma.com/blog/): 16 long-form essays with original diagrams and Markdown twins.
@@ -17,6 +17,10 @@ RSS feed: https://abivarma.com/feed.xml
 - [Certification & Field Guides](https://abivarma.com/guides/): Structured exam prep and plain-English architecture notes.
 - [Resources & Checklists](https://abivarma.com/resources/): Reusable architecture checklists and starter kits.
 
+
+## Stories: how AI agents fail, and the fix
+- [The old program that woke up and lost $460 million](https://abivarma.com/stories/45-minutes-460-million-dollars/): There is no AI in this story. If you build AI agents, read it anyway. It shows why canary releases and kill switches exist. Technical name: Canary release, kill switch.
+- [The AI agent did its job. The customer was still paid twice.](https://abivarma.com/stories/the-it-engineers-ai-cant-replace/): A refund of ₹500 becomes ₹1,000, and nobody made a mistake. The fix is one number and one old question from the mainframe. Technical name: Idempotency key.
 
 ## Practice kit
 - [The AI Failure Lab](https://abivarma.com/kit/): 12 failures of AI systems with the fix for each one, 10 notebooks and a 30-day plan, for engineers who want to move into AI work. Price: 399 rupees.

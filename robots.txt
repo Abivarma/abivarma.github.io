@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abivarma.github.io/sitemap.xml
+Sitemap: https://abivarma.com/sitemap.xml

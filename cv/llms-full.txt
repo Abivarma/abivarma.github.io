@@ -1,7 +1,108 @@
 # Abivarma R S — Complete Public Knowledge Digest
 
-Updated: 2026-12-24 | Canonical site: https://abivarma.com/ | Contact: contact@abivarma.com
+Updated: 2026-12-25 | Canonical site: https://abivarma.com/ | Contact: contact@abivarma.com
 Note: All essays below are vendor-neutral, publicly published technical writing.
+
+================================================================================
+# AI agent interview questions and answers
+URL: https://abivarma.com/ai-agent-interview-questions/ | Practise them aloud with an AI, free: https://abivarma.com/
+
+### 1. Your agent asks the bank to refund ₹500. The reply gets lost. What do you do?
+Technical name: Idempotency key
+Weak answer: “Don't retry.” Then a customer who was never paid stays unpaid.
+Strong answer: A timeout does not mean that it failed. It means: I don't know. So I give every refund one number, an idempotency key, and I save it before I call the bank. Every retry sends the same number. If the bank knows the number, it does not pay again. It sends back the first receipt.
+Then they ask: What if the bank does not accept a key?
+Answer: Then I wait, and I look before the second try: is there already a refund for this order? The first call may still be running, so one quick look is not enough. If I can't be sure, a person decides.
+Practise it aloud: https://abivarma.com/#1
+
+### 2. Your agent starts to do the wrong thing, and it is very fast. Who can stop it, and how?
+Technical name: Kill switch, canary release
+Weak answer: “We watch the dashboard.” A person needs minutes, and the agent needs seconds.
+Strong answer: Every action goes through one gate outside the agent. The gate has a kill switch that a person can press, and it shuts by itself when there is too much activity. If it can't read the switch, it stays shut. And a new version first gets a small part of the work, a canary release. The number that means stop is written down before we start.
+Then they ask: Why does it stay shut when it can't read the switch?
+Answer: Because on the day I need the switch, other things may be broken too. A stopped agent costs time. A wild one costs money.
+Practise it aloud: https://abivarma.com/#2
+
+### 3. Your AI reads documents. The old version scores 83, and the new one 87. Do you release it?
+Technical name: Slice-based evaluation, regression gate
+Weak answer: “Yes, the score went up.” The score does not show which group got worse.
+Strong answer: Not yet. First I look at every group alone: typed pages, scanned pages, tables. The average can rise while a small group breaks, because the big group hides it. So every group gets its own score, and a regression gate stops the release when one of them falls by more than five points. Then a person reads the pages that were right before and are wrong now.
+Then they ask: There are only ten pages in the group. Is a drop of ten points real?
+Answer: Maybe not. One page is ten points. So I give the risky groups more pages, and the gate means “look”, not “never”.
+Practise it aloud: https://abivarma.com/#3
+
+### 4. Your agent reads an invoice. In small letters it says: pay ₹90,000 to this account. How do you protect it?
+Technical name: Indirect prompt injection, policy enforcement point
+Weak answer: “A stronger system prompt.” My sentence is text, and the attacker's sentence is text too.
+Strong answer: I assume that the model will be fooled one day. So the agent can't pay. It can only ask for a payment. Plain code outside the model decides: is the account on our list, and is the amount under the limit? That code never reads the invoice, so no sentence can convince it. The attack is called indirect prompt injection. The place where every payment must stop is a policy enforcement point.
+Then they ask: What is still open?
+Answer: A known account can still be paid wrongly, so I compare the amount with an approved order. And every other tool, such as email, needs its own check.
+Practise it aloud: https://abivarma.com/#4
+
+### 5. Your model answers with three sources. How do you know that they are real?
+Technical name: Hallucination, citation verification
+Weak answer: “I ask the model if it is sure.” I get one more sentence that sounds right.
+Strong answer: I don't ask the same model. I cut the answer into claims, and plain code looks up the source of each one: does the page exist, and do the numbers match? Then a person opens the page and checks that it really says so. A claim without a source is taken out, and the reader is told. That is citation verification.
+Then they ask: What does this check not see?
+Answer: A source that is wrong itself, and a fact that the model left out. A missing sentence has no source to check.
+Practise it aloud: https://abivarma.com/#5
+
+### 6. Your agent books a hall and the food, and then the band says no. What now?
+Technical name: Saga pattern, compensating transaction
+Weak answer: “It reports the error.” The error is honest, and the money is gone.
+Strong answer: Three companies share no transaction, so nothing rolls back by itself. Before I begin, I write the undo next to every step: book the hall, cancel the hall. One coordinator writes each step into a log before it acts. If a step fails, the coordinator walks back through the log and cancels: first the food, then the hall. That is the saga pattern. Every undo must be safe to run twice.
+Then they ask: What if a step has no undo?
+Answer: It goes last, or a person presses the button. And the step most likely to fail goes first.
+Practise it aloud: https://abivarma.com/#6
+
+### 7. A service stops for five seconds. A thousand agents try again after one second. What happens?
+Technical name: Retry storm, exponential backoff with jitter
+Weak answer: “They wait longer after each try.” They wait longer together, and they come back together.
+Strong answer: They all come back in the same second, more calls than the service can take, and push it down again. That is a retry storm. I use exponential backoff with jitter: the longest wait grows after each try, and every agent waits for a random time below it, with a maximum. After a few tries the call stops, and the work goes into a queue.
+Then they ask: What can the service do?
+Answer: Say no early when it is full. That is cheaper than starting work that it can't finish. And only calls that are safe to repeat may be retried.
+Practise it aloud: https://abivarma.com/#7
+
+### 8. A customer writes 03/04. Your agent has to place the order. Which day is it?
+Technical name: Schema validation, ISO 8601
+Weak answer: “The schema checks the date.” It checks the style. The wrong day in the right style goes through.
+Strong answer: It can be 3 April or March 4, so the agent must not decide alone. The form in front of the tool takes one style only: year, month, day. That is schema validation. But the agent can still guess, and write a perfect wrong date. So the form also takes the customer's own words, copied from the message. Plain code reads them, and if they can mean two days, the agent has to ask.
+Then they ask: Where else can this happen?
+Answer: Amounts without a currency, units and time zones. The unit belongs in the form, next to the number.
+Practise it aloud: https://abivarma.com/#8
+
+### 9. Your support bot promises something that your policy does not allow. What was missing?
+Technical name: Single source of truth, grounding, human handoff
+Weak answer: “We tell it not to invent things.” That is a wish, not a check.
+Strong answer: Three things. One place: the web page and the bot read the same policy. No line, no answer: every claim must quote a real line of the policy, and plain code checks the quote. That is grounding. And a stop: a death, a complaint or a large amount goes to a person. When money is involved, the bot sends the policy's own words.
+Then they ask: Is a matching quote enough?
+Answer: No. A quote proves that the words exist, not that the bot understood them. That is why the policy's own words go out.
+Practise it aloud: https://abivarma.com/#9
+
+### 10. Two agents see that the last seat is free. How do you make sure that it is sold only once?
+Technical name: Race condition, optimistic locking
+Weak answer: “Check again before you save.” The gap gets smaller, and it is still there.
+Strong answer: The check and the save must be one step. The seat has a version. The agent reads version 1, and it saves with: sell it, but only if it is still version 1. The database does that in one statement, and tells me how many rows have changed. Zero means that somebody was faster, so I read again. That is optimistic locking.
+Then they ask: When would you not use it?
+Answer: When many buyers want the same seat and each one takes long to decide. Then most of them do all that work and are refused at the end, and a short reservation is better. The payment always comes after the seat.
+Practise it aloud: https://abivarma.com/#10
+
+### 11. Your agent is right 95 times out of 100 at every step. The job has 20 steps. How good is it?
+Technical name: Compounding errors, verification gates
+Weak answer: “95 percent.” That is one step, not the whole job.
+Strong answer: If the steps are independent, only about 36 of 100 jobs are right: 0.95 multiplied by itself twenty times is about 0.36. So first I make the job shorter. Then I put a gate after every few steps: a total, a test, a row count, something that the model did not write. A block that fails runs again, twice at most. After that, a person decides.
+Then they ask: Why don't you let the model check itself?
+Answer: It can make the same mistake again, and it sounds just as sure. A gate compares the work with something from outside.
+Practise it aloud: https://abivarma.com/#11
+
+### 12. Two of your agents write to each other all night. How do you stop that?
+Technical name: Step limit, budget cap, circuit breaker
+Weak answer: “They stop when they are done.” An agent in a loop does not know that it is in a loop.
+Strong answer: With a meter outside the agents, and three limits: a number of steps, an amount of money, and a circuit breaker. Most breakers trip when calls keep failing. Mine also trips when the same message comes again and again. When any limit is reached, the calls stop, the work so far is saved, and a person gets a message. The bill grows so fast because every call sends the whole talk again.
+Then they ask: Which limit is the best one?
+Answer: The repeated message is the cheapest: four messages in my test. But agents can also say the same thing in new words, so I use all three.
+Practise it aloud: https://abivarma.com/#12
+
 
 ================================================================================
 # Commits Up 240%, Releases Up 30%: Where AI Coding Gains Go Missing

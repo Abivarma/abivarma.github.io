@@ -1,28 +1,31 @@
-# Tells Bing, DuckDuckGo and the other IndexNow search engines about new or changed pages. No account is needed: the key file in this folder proves that the site is mine.
+# Tells Bing, DuckDuckGo and the other IndexNow search engines about new or changed pages of abivarma.com. No account is needed: the key file proves that the site is mine.
 name: Tell the search engines
 on:
   push:
     branches: [main]
-    paths: ["sitemap.xml", "stories/**", "index.html"]
+    paths: ["cv/sitemap.xml", "cv/stories/**", "cv/index.html", "cv/ai-agent-interview-questions/**"]
   workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - name: Wait until the pages are online, then send the list
         run: |
           python3 - <<'PY'
           import json,re,time,urllib.request,urllib.error,glob,os
-          key=os.path.basename(glob.glob('????????????????????????????????.txt')[0])[:-4]
-          urls=re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml').read())
-          for _ in range(20):
+          H='abivarma.com';key=os.path.basename(glob.glob('cv/????????????????????????????????.txt')[0])[:-4]
+          urls=re.findall(r'<loc>(.*?)</loc>',open('cv/sitemap.xml').read())
+          def get(u):return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; abivarma.com IndexNow)'}),timeout=20)
+          ok=False
+          for _ in range(40):
               try:
-                  if urllib.request.urlopen(urls[-1],timeout=20).status==200 and urllib.request.urlopen(f'https://abivarma.github.io/{key}.txt',timeout=20).read().decode()==key:break
+                  if get(urls[-1]).status==200 and get(f'https://{H}/{key}.txt').read().decode().strip()==key:ok=True;break
               except urllib.error.URLError as e:print('not online yet',e)
               time.sleep(15)
-          body=json.dumps(dict(host='abivarma.github.io',key=key,keyLocation=f'https://abivarma.github.io/{key}.txt',urlList=urls)).encode()
+          if not ok:raise SystemExit('the pages did not come online')
+          body=json.dumps(dict(host=H,key=key,keyLocation=f'https://{H}/{key}.txt',urlList=urls)).encode()
           r=urllib.request.Request('https://api.indexnow.org/indexnow',body,{'Content-Type':'application/json; charset=utf-8'})
           try:print('answer',urllib.request.urlopen(r,timeout=30).status,len(urls),'pages')
           except urllib.error.HTTPError as e:print('answer',e.code,e.read()[:300]);raise SystemExit(1)
