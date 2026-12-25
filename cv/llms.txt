@@ -1,6 +1,6 @@
 # Abivarma: how AI agents fail, the fix, and how to say it in an interview
 
-> A free AI interviewer, short films with code, plain-English essays and free tools on placing AI in the right layer of existing enterprise systems — where deterministic code, data contracts, semantic layers, RAG, MCP tools, and human gates each belong.
+> A free AI interviewer, short videos with code, plain-English essays and free tools on placing AI in the right layer of existing enterprise systems — where deterministic code, data contracts, semantic layers, RAG, MCP tools, and human gates each belong.
 
 Author: Abivarma R S (Bengaluru, India) · Contact: contact@abivarma.com
 Full text digest for agents: https://abivarma.com/llms-full.txt
@@ -10,7 +10,7 @@ RSS feed: https://abivarma.com/feed.xml
 ## Core Pages
 - [Practise an AI agent interview aloud](https://abivarma.com/): an AI asks one of 12 questions, listens for four ideas, quotes your own words as proof, and asks one question back. Free, no account, 10 answers a day.
 - [AI agent interview questions and answers](https://abivarma.com/ai-agent-interview-questions/): 12 scenarios with the weak answer, a strong answer for 30 seconds, and what the interviewer asks next.
-- [Stories: how AI agents fail, and the fix](https://abivarma.com/stories/): short stories with code, diagrams and films.
+- [Stories: how AI agents fail, and the fix](https://abivarma.com/stories/): short stories with code, diagrams and videos.
 - [AI Agent Interview Kit](https://abivarma.com/kit/): 20 scenario questions with strong answers, 60 follow-up questions with answers, more practice with the AI interviewer, and 10 notebooks. 399 rupees.
 - [Applied AI Architecture Blog](https://abivarma.com/blog/): 16 long-form essays with original diagrams and Markdown twins.
 - [FDE case interview practice with an AI customer](https://abivarma.com/fde/): free practice for the case round (decomposition round) of a Forward Deployed Engineer interview. An AI plays the customer and answers only what you ask; at the end you see which questions were missing. With a board and a score sheet to print.
