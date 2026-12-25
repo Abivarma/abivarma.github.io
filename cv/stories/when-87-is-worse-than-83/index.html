@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why a higher AI score can be worse: slice-based evaluation, an example</title><meta name="description" content="87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you.">
+<link rel="canonical" href="https://abivarma.com/stories/when-87-is-worse-than-83/"><meta property="og:title" content="The new version scored higher. Four of ten scanned pages broke."><meta property="og:description" content="87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you."><meta property="og:type" content="article"><meta property="og:site_name" content="Abivarma: how AI agents fail"><meta property="og:url" content="https://abivarma.com/stories/when-87-is-worse-than-83/"><meta property="article:published_time" content="2026-12-25"><meta property="og:image" content="https://abivarma.com/img/v05-hero.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@RSABIVARMA">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon.png"><meta name="theme-color" content="#a3201a">
+<link rel="alternate" type="application/rss+xml" title="Abivarma" href="/stories/feed.xml"><link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://abivarma.com/#me", "name": "Abivarma", "url": "https://abivarma.com/", "jobTitle": "Senior Data Scientist", "sameAs": ["https://www.youtube.com/@abivarmaai", "https://www.linkedin.com/in/abivarma", "https://github.com/Abivarma", "https://x.com/RSABIVARMA", "https://www.instagram.com/abivarma_rs/", "https://abivarma.medium.com", "https://abivarma.substack.com"]}, {"@type": "WebSite", "@id": "https://abivarma.com/#site", "name": "Abivarma: how AI agents fail, and the fix", "url": "https://abivarma.com/", "inLanguage": "en", "author": {"@id": "https://abivarma.com/#me"}}, {"@type": "TechArticle", "@id": "https://abivarma.com/stories/when-87-is-worse-than-83/#article", "headline": "The new version scored higher. Four of ten scanned pages broke.", "description": "87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you.", "image": "https://abivarma.com/img/v05-hero.jpg", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@id": "https://abivarma.com/#me"}, "publisher": {"@id": "https://abivarma.com/#me"}, "isPartOf": {"@id": "https://abivarma.com/#site"}, "mainEntityOfPage": "https://abivarma.com/stories/when-87-is-worse-than-83/", "inLanguage": "en", "keywords": "ai, evaluation, testing, llmops", "video": {"@type": "VideoObject", "name": "87 Beats 83. Do You Release It? | AI Engineer Interview Question", "embedUrl": "https://www.youtube.com/embed/UXgkYiSlzaU", "thumbnailUrl": ["https://abivarma.com/img/v05-hero.jpg"], "uploadDate": "2026-12-25T19:30:00+05:30", "description": "87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you."}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stories", "item": "https://abivarma.com/stories/"}, {"@type": "ListItem", "position": 2, "name": "The new version scored higher. Four of ten scanned pages broke.", "item": "https://abivarma.com/stories/when-87-is-worse-than-83/"}]}, {"@type": "VideoObject", "name": "87 Beats 83. Do You Release It? | AI Engineer Interview Question", "description": "87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you.", "thumbnailUrl": ["https://abivarma.com/img/v05-hero.jpg"], "uploadDate": "2026-12-25T19:30:00+05:30", "duration": "PT2M5S", "embedUrl": "https://www.youtube.com/embed/UXgkYiSlzaU", "url": "https://www.youtube.com/watch?v=UXgkYiSlzaU", "inLanguage": "en", "author": {"@id": "https://abivarma.com/#me"}}]}</script></head>
+<body style="--accent:#b8326a"><header class="top"><a class="brand" href="/">Abivarma</a><nav><a href="/stories/">Stories</a><a href="/12-ways-ai-systems-fail/">12 failures</a><a href="/ai-agent-interview-questions/">Interview</a><a href="https://abivarma.com/kit/?from=stories">The kit</a><a href="https://www.youtube.com/@abivarmaai">YouTube</a></nav></header>
+<main class="story"><p class="kick">Story 3 <span>Slice-based evaluation, regression gate</span></p><h1>The new version scored higher. Four of ten scanned pages broke.</h1><p class="lead">87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you.</p><p class="meta">Notes to the video, 4 min read</p><p>Your AI reads documents. The old version gets 83 out of 100 right. The new version gets 87.</p>
+<p>Do you release it?</p>
+<p>Most teams would, and I understand why. It is one number, it went up, and there is a meeting at four.</p>
+<figure class="video"><a href="https://www.youtube.com/watch?v=UXgkYiSlzaU" data-v="UXgkYiSlzaU"><img src="/img/v05-hero.jpg" alt="Two exam answer sheets on a wooden desk. The old version scored 83. The new version scored 87." width="1600" height="900"><span class="play" aria-hidden="true"></span><span class="vlab">Watch the video, 2 min 5 s</span></a></figure>
+
+<h2>What the number was hiding</h2>
+<p>I made a small test set to show the trap: 100 documents in three groups. The numbers are made up, but the pattern is one you will meet.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Old version</th>
+<th>New version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typed pages</td>
+<td>68 of 80</td>
+<td>76 of 80</td>
+</tr>
+<tr>
+<td>Scanned pages</td>
+<td>8 of 10</td>
+<td><strong>4 of 10</strong></td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>7 of 10</td>
+<td>7 of 10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>83 of 100</strong></td>
+<td><strong>87 of 100</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Look at the scanned pages. Eight worked before. Now four of those eight fail.</p>
+<p>The total still went up, because typed pages are eighty of the hundred.</p>
+<h2>The last row</h2>
+<p>A school class can do the same thing. Most children improve, the class average rises, and the report looks fine. In the last row, three children are failing.</p>
+<p>The average has no last row. You have to go and look.</p>
+<figure><img src="/img/v05-class.jpg" alt="A classroom seen from above. Three rows have good marks and the class average is 78. In the dark last row, three children have 31, 28 and 34." width="1600" height="900" loading="lazy"><figcaption>The class average went up. The last row did not.</figcaption></figure>
+
+<p>So ask who sits there. Who sends you scanned pages? Maybe a small shop with an old scanner. The owner will never see your evaluation report. He sees a product that could read his bills last week, and today it can't.</p>
+<h2>The fix: every group gets its own score</h2>
+<p>This is the whole check:</p>
+<div class="code"><pre><span></span><code><span class="c1"># group: (pages, correct before, correct now)</span>
+<span class="n">RESULTS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"typed"</span><span class="p">:</span>   <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">76</span><span class="p">),</span>
+    <span class="s2">"scanned"</span><span class="p">:</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="s2">"tables"</span><span class="p">:</span>  <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">MAX_DROP</span> <span class="o">=</span> <span class="mf">0.05</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">total_only</span><span class="p">():</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">b</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">RESULTS</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">now</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">RESULTS</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">return</span> <span class="s2">"release"</span> <span class="k">if</span> <span class="n">now</span> <span class="o">&gt;=</span> <span class="n">before</span> <span class="k">else</span> <span class="s2">"stop"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">every_group</span><span class="p">():</span>
+    <span class="n">worse</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">before</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span> <span class="ow">in</span> <span class="n">RESULTS</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+             <span class="k">if</span> <span class="p">(</span><span class="n">before</span> <span class="o">-</span> <span class="n">now</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">MAX_DROP</span><span class="p">]</span>
+    <span class="k">return</span> <span class="s2">"stop: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">worse</span><span class="p">)</span> <span class="k">if</span> <span class="n">worse</span> <span class="k">else</span> <span class="s2">"release"</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"look at the total  -&gt;"</span><span class="p">,</span> <span class="n">total_only</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"look at every group -&gt;"</span><span class="p">,</span> <span class="n">every_group</span><span class="p">())</span>
+</code></pre></div>
+
+<div class="code"><pre><span></span><code>look at the total  -&gt; release
+look at every group -&gt; stop: scanned
+</code></pre></div>
+
+<h2>The technical names</h2>
+<p>Use these words in your release meeting. They make the conversation shorter.</p>
+<ul>
+<li>Each group is a <strong>slice</strong>.</li>
+<li>Scoring the slices one by one is <strong>slice-based evaluation</strong>.</li>
+<li>The rule that is allowed to say stop is a <strong>regression gate</strong>. A regression is something that worked before and doesn't work now.</li>
+</ul>
+<figure><img src="/img/v05-design.jpg" alt="A road drawn on a blackboard. A lorry marked NEW passes a fixed test set and a table with old and new scores for typed, scanned and tables. A barrier called regression gate stays closed because scanned pages fell from 80 to 40. A dotted line brings failures from real use back to the test set." width="1600" height="900" loading="lazy"><figcaption>The design. The new version takes the same test as the old one, gets a score for every slice, and meets one barrier.</figcaption></figure>
+
+<p>The dotted line matters as much as the barrier. When something fails in real use, that case joins the next test set, and both versions take the test again. This is how a small group stops being small.</p>
+<h2>My rule has a problem too</h2>
+<p>Ten pages is a very small group. One wrong answer moves the score by ten points, so my five-point rule will shout even when nothing is wrong.</p>
+<p>I wanted to know how often. So I took two versions that are equally good, each right 80 percent of the time, and counted how often the rule would stop the release anyway:</p>
+<div class="code"><pre><span></span><code>  10 pages in the group: false stop in 39% of releases
+  50 pages in the group: false stop in 27% of releases
+ 100 pages in the group: false stop in 17% of releases
+ 200 pages in the group: false stop in 9% of releases
+ 400 pages in the group: false stop in 3% of releases
+</code></pre></div>
+
+<p>Four alarms in ten releases, with nothing broken. I don't expect a gate like that to survive for long. Somebody will switch it off.</p>
+<p>Three things help:</p>
+<ol>
+<li><strong>Give the risky groups more pages.</strong> You don't need more of everything. You need more scans.</li>
+<li><strong>Read the flips, not only the score.</strong> List the pages that were right before and are wrong now. In my test there are four, and you can open all four in ten minutes. That tells you more than any percentage.</li>
+<li><strong>Let the gate mean "look", not "never".</strong> It stops the release and calls a person. The person reads the flips and decides.</li>
+</ol>
+<h2>Which slices should you choose?</h2>
+<p>Start with the people who will not complain. A big customer phones you the same day. A small one just leaves.</p>
+<p>After that, the usual suspects: page type, language, length, camera or scanner, new customer or old. Five slices that somebody reads are better than fifty that nobody opens.</p>
+<p>The next time someone shows you one number, ask who is hidden inside it.</p>
+<p><em>The test data is made up, and the "AI" here is only a table of results. The false alarm numbers assume that every page is an independent chance of 80 percent.</em></p><aside class="iv"><h2>If they ask you this in an interview</h2><p class="q">Your AI reads documents. The old version scores 83, and the new one 87. Do you release it?</p><p><b>An answer for 30 seconds.</b> Not yet. First I look at every group alone: typed pages, scanned pages, tables. The average can rise while a small group breaks, because the big group hides it. So every group gets its own score, and a regression gate stops the release when one of them falls by more than five points. Then a person reads the pages that were right before and are wrong now.</p><p><b>Then they may ask:</b> There are only ten pages in the group. Is a drop of ten points real? Maybe not. One page is ten points. So I give the risky groups more pages, and the gate means “look”, not “never”.</p><p><a class="btn" href="https://abivarma.com/#3">Answer it aloud, an AI listens</a></p><p class="all12"><a href="/ai-agent-interview-questions/#q3">Or read all 12 questions</a></p></aside><aside class="kit"><img src="/img/kit-cover.jpg" alt="Six glass jars on a shelf, each with one AI failure inside: paid twice, hidden order, good average, old policy, never stops, similar codes" width="1600" height="900" loading="lazy"><div><h2>Break it yourself</h2><p>The AI Failure Lab is my practice kit. Problem first, data next, AI last: you speak your problem at a board, then learn 12 failures like this one with 10 notebooks that run free in your browser.</p><p><a class="btn" href="https://abivarma.com/kit/?from=story-3">See what is inside, ₹399</a></p></div></aside><p class="also">This story is also on <a href="https://www.youtube.com/watch?v=UXgkYiSlzaU">YouTube</a> and <a href="https://www.youtube.com/shorts/y9v5JBnY18E">YouTube Short</a>. <a href="https://github.com/Abivarma/abivarma.github.io/blob/main/code/failures/f03_good_average.py">The code is on GitHub.</a></p><p class="sub"><a href="https://www.youtube.com/@abivarmaai?sub_confirmation=1">Subscribe on YouTube</a> to get the next story. My newsletter is free too: <a href="https://abivarma.substack.com/subscribe">Agentic AI in Production</a>.</p><section class="more"><h2>More stories</h2><ul><li><a href="/stories/the-it-engineers-ai-cant-replace/">The AI agent did its job. The customer was still paid twice.</a></li><li><a href="/stories/45-minutes-460-million-dollars/">The old program that woke up and lost $460 million</a></li></ul></section></main><script>document.querySelectorAll('.video a').forEach(a=>a.addEventListener('click',e=>{if(location.protocol==='file:'||e.metaKey||e.ctrlKey)return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Video';a.replaceWith(f)}))</script>
+<footer><p>I'm Abivarma, a senior data scientist in Bengaluru. I started on mainframes in 2013 and now build AI systems. I write about one failure at a time, and the fix.</p><p>Follow the stories: <a href="https://www.youtube.com/@abivarmaai">YouTube</a>, <a href="https://www.linkedin.com/in/abivarma">LinkedIn</a>, <a href="https://www.instagram.com/abivarma_rs/">Instagram</a>, <a href="https://x.com/RSABIVARMA">X</a>, <a href="https://abivarma.substack.com">Substack</a>.</p><p>Views are my own.</p></footer></body></html>

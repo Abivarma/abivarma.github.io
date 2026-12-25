@@ -19,6 +19,7 @@ RSS feed: https://abivarma.com/feed.xml
 
 
 ## Stories: how AI agents fail, and the fix
+- [The new version scored higher. Four of ten scanned pages broke.](https://abivarma.com/stories/when-87-is-worse-than-83/): 87 is more than 83, so you release it. Four pages that used to work now fail, and the score never told you. Technical name: Slice-based evaluation, regression gate.
 - [The old program that woke up and lost $460 million](https://abivarma.com/stories/45-minutes-460-million-dollars/): There is no AI in this story. If you build AI agents, read it anyway. It shows why canary releases and kill switches exist. Technical name: Canary release, kill switch.
 - [The AI agent did its job. The customer was still paid twice.](https://abivarma.com/stories/the-it-engineers-ai-cant-replace/): A refund of ₹500 becomes ₹1,000, and nobody made a mistake. The fix is one number and one old question from the mainframe. Technical name: Idempotency key.
 
