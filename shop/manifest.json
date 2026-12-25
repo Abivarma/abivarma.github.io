@@ -1,5 +1,5 @@
 {
- "version": "125b98a7eb20d3e3",
+ "version": "579d1d5afd24fdb6",
  "files": [
   {
    "key": "open/a/fail-09.828bea9e5f.webp",
@@ -100,6 +100,22 @@
    "type": "application/json",
    "size": 42697,
    "sha": "d8d4c7d03871bdd89e5e571f72351b737b8379967467be5794920cf28e786c2c",
+   "sealed": true
+  },
+  {
+   "key": "paid/listen_test.json",
+   "src": "f/567b1e9aa45c1932.bin",
+   "type": "application/json",
+   "size": 55844,
+   "sha": "567b1e9aa45c19329e4a1d1d8b150fcb44b7281ccf2b1465e2b612fb49307a25",
+   "sealed": true
+  },
+  {
+   "key": "paid/practice_worker.js",
+   "src": "f/3bc4159055ba7fa5.bin",
+   "type": "text/javascript; charset=utf-8",
+   "size": 24919,
+   "sha": "3bc4159055ba7fa558d39f4dfb9500e83e7434290fd7b6b39f8ef64f5998f288",
    "sealed": true
   },
   {
