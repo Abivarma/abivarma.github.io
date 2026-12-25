@@ -1,5 +1,5 @@
 {
- "version": "c7b9c3e0efb7dbbe",
+ "version": "e890dd41b4aa3c6b",
  "files": [
   {
    "key": "open/a/kit-cover.6d34f78664.webp",
@@ -87,26 +87,26 @@
   },
   {
    "key": "paid/guide.pdf",
-   "src": "f/bd5d7df4f97c4fd8.bin",
+   "src": "f/85a722aa65382864.bin",
    "type": "application/pdf",
-   "size": 2925734,
-   "sha": "bd5d7df4f97c4fd80a5eefc9687217e4766317dc3726941c993c7cf085678fac",
+   "size": 2926069,
+   "sha": "85a722aa653828647610bb39c63d71d57eb6e662cde87f6f342311f119c01867",
    "sealed": true
   },
   {
    "key": "paid/notebooks.zip",
-   "src": "f/10902f9e3edd57fd.bin",
+   "src": "f/1ef43517a22afffb.bin",
    "type": "application/zip",
-   "size": 41478,
-   "sha": "10902f9e3edd57fdc787efcc59027150db96ae5572b5bcba6feabfcb5d0b9d63",
+   "size": 41257,
+   "sha": "1ef43517a22afffb62a3503a7bed7ded37e26412962a5250c512517756f20ad7",
    "sealed": true
   },
   {
    "key": "yours.html",
-   "src": "f/2010f9ac407a0957.html",
+   "src": "f/3fa6002469e964cb.html",
    "type": "text/html; charset=utf-8",
-   "size": 7262,
-   "sha": "2010f9ac407a0957f52215ab015aa2089f19480a1c72c13703cc68fa874c4744",
+   "size": 7268,
+   "sha": "3fa6002469e964cb6b92eaf93011fba73dbc508de936ad77d6d349ac19eedb92",
    "last": true
   },
   {
