@@ -124,7 +124,7 @@ async function load(pass) {
 }
 function draw() {
   $('cards').textContent = ''; for (const x of C.filter(x => x.open)) { const l = el('li'), b = el('button'); b.type = 'button'; b.dataset.c = x.id; b.append(el('b', '', x.ind), el('span', '', quoted(x.open)), el('em', '', 'Talk to ' + x.who.split(',')[0])); l.append(b); $('cards').append(l) } bind();
-  for (const l of $('all').children) { const x = C.find(y => y.id === l.dataset.c); if (x?.open && !l.querySelector('button')) { const b = el('button', '', 'Talk to ' + x.who.split(',')[0]); b.type = 'button'; b.dataset.c = x.id; l.lastElementChild.append(b) } } bind();
+  for (const l of $('all').children) { const x = C.find(y => y.id === l.dataset.c); if (x?.open && !l.querySelector('button')) { const b = el('button', '', 'Talk to ' + x.who.split(',')[0]); b.type = 'button'; b.dataset.c = x.id; l.lastElementChild.append(' ', b) } } bind();
 }
 function bind() { for (const b of document.querySelectorAll('button[data-c]')) b.onclick = () => { if (ear) ear.fin(); start(b.dataset.c) } }
 

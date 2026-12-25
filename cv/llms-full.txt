@@ -2789,7 +2789,7 @@ Which metric would your team want governed first: revenue, retention, or somethi
 
 
 ## Practice kit
-- [AI Agent Interview Kit](https://abivarma.com/kit/): for engineers who prepare for an interview about AI agents. 20 scenario questions, each with the four ideas interviewers listen for, a typical weak answer, a strong answer for 30 seconds, and three follow-up questions with answers. With 50 answers a day with the AI interviewer, four spoken practice interviews for free ChatGPT or Gemini, 12 failures of AI systems with the fix, and 10 notebooks. Price: 399 rupees, one payment.
+- [AI Agent Interview Kit](https://abivarma.com/kit/): for engineers who prepare for an interview about AI agents. 20 scenario questions, each with the four ideas interviewers listen for, a typical weak answer, a strong answer for 30 seconds, and three follow-up questions with answers. With 50 answers a day with the AI interviewer, 12 customers played by an AI for the case round of Forward Deployed Engineer interviews, four spoken practice interviews for free ChatGPT or Gemini, 12 failures of AI systems with the fix, and 10 notebooks. Price: 399 rupees, one payment.
 
 ## Tools
 - [Injection Guard](https://abivarma.com/tools/injection-guard/): Free scanner that runs in the browser and looks for known prompt-injection patterns in a text before a language model reads it. Answers ALLOW, FLAG_REVIEW or BLOCK with the rule that matched. (Status: live)
