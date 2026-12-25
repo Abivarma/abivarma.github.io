@@ -1,5 +1,5 @@
 {
- "version": "891fe9b17bceeac0",
+ "version": "4405fbd38d57ad58",
  "files": [
   {
    "key": "open/a/kit-cover.6d34f78664.webp",
@@ -103,10 +103,10 @@
   },
   {
    "key": "paid/judge_test.json",
-   "src": "f/d3e0b17984f58260.bin",
+   "src": "f/f0d359912d3dce63.bin",
    "type": "application/json",
    "size": 46276,
-   "sha": "d3e0b17984f58260cb69d774c864744ef7c6f2e9dd41ce504434284f0678837b",
+   "sha": "f0d359912d3dce63b2c9a53f602983f6a85aea8f76cab21ccc88fea8586b88fd",
    "sealed": true
   },
   {
