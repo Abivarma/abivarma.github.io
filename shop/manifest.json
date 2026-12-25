@@ -1,5 +1,5 @@
 {
- "version": "73ecbdf192825b0c",
+ "version": "891fe9b17bceeac0",
  "files": [
   {
    "key": "open/a/kit-cover.6d34f78664.webp",
@@ -103,18 +103,18 @@
   },
   {
    "key": "paid/judge_test.json",
-   "src": "f/2d25e92bb4eb1dc6.bin",
+   "src": "f/d3e0b17984f58260.bin",
    "type": "application/json",
-   "size": 46272,
-   "sha": "2d25e92bb4eb1dc6628f9b30da780f018b4fe60e6195c0ecfbee38a9ddef2513",
+   "size": 46276,
+   "sha": "d3e0b17984f58260cb69d774c864744ef7c6f2e9dd41ce504434284f0678837b",
    "sealed": true
   },
   {
    "key": "paid/practice.json",
-   "src": "f/742ad7695ff82a05.bin",
+   "src": "f/1d2b474f18641cba.bin",
    "type": "application/json",
    "size": 33920,
-   "sha": "742ad7695ff82a0537434ffbe5620aa2d9f84d7bb6b0e493e9cd26615a3c1cb9",
+   "sha": "1d2b474f18641cba6c676501e7b93746d7bbb0c549e38ade0c95be867f0de11b",
    "sealed": true
   },
   {
