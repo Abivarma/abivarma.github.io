@@ -1,0 +1,16 @@
+{
+ "no": 201,
+ "date": "2026-12-25",
+ "title": "The hotel that wanted an AI. What would you ask first?",
+ "summary": "A case from the Forward Deployed Engineer interview. Three stops for your own answer, and one way to solve it.",
+ "link": "https://abivarma.com/fde/hotel/",
+ "video": "https://youtu.be/5DoQOF-SYUQ",
+ "image": "https://abivarma.com/fde/hotel/og.jpg",
+ "small_image": "https://abivarma.github.io/cv/fde/hotel/og.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2026-12-25T22:30:00+05:30",
+   "text": "A hotel owner wants an AI that answers every review.\n\nAbout 400 of her guests sit in a lobby every day and wait for their room.\n\nYou have 45 minutes with her. What do you ask first?\n\nSolve it in three stops, then compare your way with mine. The customer is invented."
+  }
+ }
+}
