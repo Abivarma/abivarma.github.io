@@ -1,6 +1,6 @@
-# Abivarma R S — Applied AI Architecture
+# Abivarma: how AI agents fail, the fix, and how to say it in an interview
 
-> Plain-English, diagram-first essays, and free tools on placing AI in the right layer of existing enterprise systems — where deterministic code, data contracts, semantic layers, RAG, MCP tools, and human gates each belong.
+> A free AI interviewer, short films with code, plain-English essays and free tools on placing AI in the right layer of existing enterprise systems — where deterministic code, data contracts, semantic layers, RAG, MCP tools, and human gates each belong.
 
 Author: Abivarma R S (Bengaluru, India) · Contact: contact@abivarma.com
 Full text digest for agents: https://abivarma.com/llms-full.txt
@@ -8,6 +8,7 @@ Machine-readable catalog: https://abivarma.com/catalog.json
 RSS feed: https://abivarma.com/feed.xml
 
 ## Core Pages
+- [Practise an AI agent interview aloud](https://abivarma.com/): an AI asks one of 12 questions, listens for four ideas, quotes your own words as proof, and asks one question back. Free, no account, 10 answers a day.
 - [AI agent interview questions](https://abivarma.com/interview/): 12 questions, the weak answer, the answer for 30 seconds, and what the interviewer asks next.
 - [Stories: how AI agents fail, and the fix](https://abivarma.com/stories/): short stories with code, diagrams and films.
 - [The practice kit](https://abivarma.com/kit/): a guide, 10 notebooks and a 30-day plan, 399 rupees.
