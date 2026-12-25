@@ -2696,3 +2696,9 @@ Which metric would your team want governed first: revenue, retention, or somethi
 
 ## Practice kit
 - [The AI Failure Lab](https://abivarma.com/kit/): 12 failures of AI systems with the fix for each one, 10 notebooks and a 30-day plan, for engineers who want to move into AI work. Price: 399 rupees.
+
+## Tools
+- [Injection Guard](https://abivarma.com/tools/injection-guard/): Free scanner that runs in the browser and looks for known prompt-injection patterns in a text before a language model reads it. Answers ALLOW, FLAG_REVIEW or BLOCK with the rule that matched. (Status: live)
+- [MCP Tool-Surface Auditor](https://abivarma.com/tools/mcp-auditor/): Free check that runs in the browser: paste an MCP tool list or an OpenAPI 3 file and see the estimated tokens, write and delete tools without a guard, and tools that look alike. (Status: live)
+- [AI Layer Decision Checker](https://abivarma.com/tools/): Six questions that lead a workflow to the right layer: rules, semantic layer, retrieval, a prompt, an agent or a person. (Status: planned)
+- [RAG Regression and Zombie-Vector Watchdog](https://abivarma.com/tools/): Checks deleted records that are still in the vector index, citations and freshness. (Status: planned)

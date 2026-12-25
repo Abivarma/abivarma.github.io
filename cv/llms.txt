@@ -43,10 +43,11 @@ RSS feed: https://abivarma.com/feed.xml
 - [The 82% Re-Reading Tax: Why Your AI Agent Bill Exploded by 13×](https://abivarma.com/blog/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13/index.md): Inside the silent architecture flaw that turns enterprise AI margins upside down—and why your instinct to trim context makes it worse. (Published 2026-10-26; HTML: https://abivarma.com/blog/the-82-re-reading-tax-why-your-ai-agent-bill-exploded-by-13/)
 - [Stop Letting AI Agents Write Raw SQL for Your Business KPIs](https://abivarma.com/blog/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis/index.md): What dbt’s 2026 benchmark shows about semantic layers, query accuracy, and the limits of deterministic SQL. (Published 2026-10-24; HTML: https://abivarma.com/blog/stop-letting-ai-agents-write-raw-sql-for-your-business-kpis/)
 
-## Tools & Planned MCP Services
-- [AI Layer Decision Checker](https://abivarma.com/tools/): 6-question diagnostic mapping any legacy workflow to the right layer: deterministic SQL/rules, semantic layer, hybrid RAG, single prompt, MCP agent, or human gate. (Web Tool (Free). Status: planned)
-- [LLM Re-Reading Tax & RAG Cost Estimator](https://abivarma.com/tools/): Calculates multi-turn prompt re-reading cost, caching savings, and RAG latency/cost trade-offs. Planned as both a web calculator and a metered MCP tool agents can call directly. (Micro-SaaS + Future MCP Service. Status: planned)
-- [AI Data Contract & Semantic Readiness Audit](https://abivarma.com/tools/): Checks schemas, deletion propagation (zombie vectors), freshness SLAs, and semantic-layer coverage before connecting an agent to enterprise data. (Micro-SaaS + Future MCP Service. Status: planned)
+## Tools
+- [Injection Guard](https://abivarma.com/tools/injection-guard/): Free scanner that runs in the browser and looks for known prompt-injection patterns in a text before a language model reads it. Answers ALLOW, FLAG_REVIEW or BLOCK with the rule that matched. (Status: live)
+- [MCP Tool-Surface Auditor](https://abivarma.com/tools/mcp-auditor/): Free check that runs in the browser: paste an MCP tool list or an OpenAPI 3 file and see the estimated tokens, write and delete tools without a guard, and tools that look alike. (Status: live)
+- [AI Layer Decision Checker](https://abivarma.com/tools/): Six questions that lead a workflow to the right layer: rules, semantic layer, retrieval, a prompt, an agent or a person. (Status: planned)
+- [RAG Regression and Zombie-Vector Watchdog](https://abivarma.com/tools/): Checks deleted records that are still in the vector index, citations and freshness. (Status: planned)
 
 ## Official Profiles
 - [Substack](https://abivarma.substack.com)
