@@ -14,6 +14,7 @@ RSS feed: https://abivarma.com/feed.xml
 - [AI Agent Interview Kit](https://abivarma.com/kit/): 20 scenario questions with strong answers, 60 follow-up questions with answers, more practice with the AI interviewer, and 10 notebooks. 399 rupees.
 - [Applied AI Architecture Blog](https://abivarma.com/blog/): 16 long-form essays with original diagrams and Markdown twins.
 - [FDE case interview practice with an AI customer](https://abivarma.com/fde/): free practice for the case round (decomposition round) of a Forward Deployed Engineer interview. An AI plays the customer and answers only what you ask; at the end you see which questions were missing. With a board and a score sheet to print.
+- [Forward Deployed Engineer Case Book](https://abivarma.com/book/): a Kindle book with 12 customer cases for the case round of a Forward Deployed Engineer (FDE) interview, each worked out from the first question to the one-minute answer for the boss, with the filled whiteboard. Also eight hard customer conversations and a plan for ten days.
 - [Free tools](https://abivarma.com/tools/): small tools that run in your browser.
 - [Free refund tool for AI agents that cannot pay twice](https://abivarma.com/tools/refund-once/): Python code with an idempotency guard inside the tool, as an MCP server or without MCP, MIT licence.
 - [Certification & Field Guides](https://abivarma.com/guides/): Structured exam prep and plain-English architecture notes.
