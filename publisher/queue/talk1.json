@@ -1,0 +1,16 @@
+{
+ "no": 101,
+ "date": "2026-12-27",
+ "title": "The office chatbot told everybody the director's salary",
+ "summary": "Nobody hacked it. A sentence is not a lock.",
+ "link": "https://abivarma.com/stories/the-chatbot-that-knew-every-salary/",
+ "video": "https://youtu.be/TiF_2VxWwYo",
+ "image": "https://abivarma.com/img/talk1-hero.jpg",
+ "small_image": "https://abivarma.github.io/cv/img/talk1-hero.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2026-12-27T18:55:00+05:30",
+   "text": "The new office chatbot told everybody the director's salary.\n\nNobody hacked it. The rule said: never talk about salaries. But the search had already put the salary file on its table.\n\nA sentence is not a lock.\n\n(Invented people, real problem.)"
+  }
+ }
+}
