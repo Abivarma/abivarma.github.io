@@ -1,0 +1,16 @@
+{
+ "no": 103,
+ "date": "2026-12-30",
+ "title": "What exactly was stolen from Google on Christmas Eve?",
+ "summary": "Six sentences to the regulator, and one small word that decides how bad it is.",
+ "link": "https://youtu.be/2Uio-RoWoLM",
+ "video": "https://youtu.be/2Uio-RoWoLM",
+ "image": "https://i.ytimg.com/vi/2Uio-RoWoLM/maxresdefault.jpg",
+ "small_image": "https://i.ytimg.com/vi/2Uio-RoWoLM/hqdefault.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2026-12-30T22:25:00+05:30",
+   "text": "Google's letter about the Christmas break-in has six sentences.\n\nIt says that code of two Gemini models was copied. It doesn't say whether the weights, the trained part, were taken too.\n\nThe video goes through the original papers and explains the difference in 12 minutes, in plain words."
+  }
+ }
+}
