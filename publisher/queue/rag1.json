@@ -1,0 +1,16 @@
+{
+ "no": 102,
+ "date": "2026-12-30",
+ "title": "Right document, wrong answer. Why?",
+ "summary": "The bot had the right page, but it read only 18 words of it.",
+ "link": "https://youtu.be/ThcrS72b7SE",
+ "video": "https://youtu.be/ThcrS72b7SE",
+ "image": "https://i.ytimg.com/vi/ThcrS72b7SE/maxresdefault.jpg",
+ "small_image": "https://i.ytimg.com/vi/ThcrS72b7SE/hqdefault.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2026-12-30T18:55:00+05:30",
+   "text": "The company bot said yes. Her manager said no.\n\nThe bot had found the right policy page. But it read only 18 words of it, and the important line was cut off.\n\nSo before you touch the prompt, look at the text that the model received.\n\n(Invented people, real tests.)"
+  }
+ }
+}
