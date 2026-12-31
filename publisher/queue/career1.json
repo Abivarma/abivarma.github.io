@@ -1,0 +1,16 @@
+{
+ "no": 104,
+ "date": "2027-01-01",
+ "title": "Too old for AI? The 12-week plan for people with 10+ years in IT",
+ "summary": "Why Java, testing and mainframe people are missing in AI teams, and a plan for twelve weeks.",
+ "link": "https://youtu.be/nTI3g93bkoM",
+ "video": "https://youtu.be/nTI3g93bkoM",
+ "image": "https://i.ytimg.com/vi/nTI3g93bkoM/maxresdefault.jpg",
+ "small_image": "https://i.ytimg.com/vi/nTI3g93bkoM/hqdefault.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2027-01-01T18:05:00+05:30",
+   "text": "An AI agent pays a customer twice. The team writes a better prompt. It doesn't help.\n\nA Java developer fixes it with one sentence: give every payment a number.\n\nThis is why 10 years in IT are worth more in AI than people think. The video has a plan for 12 weeks, 5 hours a week."
+  }
+ }
+}
