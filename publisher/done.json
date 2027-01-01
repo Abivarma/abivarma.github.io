@@ -40,7 +40,14 @@
    "time": "2026-12-31T11:39:24+00:00"
   }
  },
- "105": {},
+ "105": {
+  "bluesky": {
+   "state": "done",
+   "link": "https://bsky.app/profile/abivarma.bsky.social/post/3n5yvd5cc225d",
+   "note": "full version",
+   "time": "2027-01-01T21:01:58+00:00"
+  }
+ },
  "107": {},
  "106": {}
 }
