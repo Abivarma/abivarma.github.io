@@ -1,0 +1,16 @@
+{
+ "no": 107,
+ "date": "2027-01-04",
+ "title": "Forward Deployed Engineer Interview: One Full Case Round",
+ "summary": "A complete practice interview for a Forward Deployed Engineer: an insurance claim takes nine days, and the customer wants an AI agent.",
+ "link": "https://youtu.be/8kE5w9EQB00",
+ "video": "https://youtu.be/8kE5w9EQB00",
+ "image": "https://i.ytimg.com/vi/8kE5w9EQB00/maxresdefault.jpg",
+ "small_image": "https://i.ytimg.com/vi/8kE5w9EQB00/hqdefault.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2027-01-04T18:05:00+05:30",
+   "text": "\"I want an AI agent that decides our claims. Can you build it?\" The engineer who says yes does not get the job.\n\nA full practice interview for Forward Deployed Engineers: 15 minutes, five questions, one calculation, and a boss who walks in."
+  }
+ }
+}
