@@ -1,0 +1,16 @@
+{
+ "no": 105,
+ "date": "2027-01-01",
+ "title": "Java Developers and AI: 4 Weekends, 4 Things That Break",
+ "summary": "One Java developer builds an AI assistant for an online shop with Spring. Every weekend something breaks.",
+ "link": "https://youtu.be/1m0yaPKBSFA",
+ "video": "https://youtu.be/1m0yaPKBSFA",
+ "image": "https://i.ytimg.com/vi/1m0yaPKBSFA/maxresdefault.jpg",
+ "small_image": "https://i.ytimg.com/vi/1m0yaPKBSFA/hqdefault.jpg",
+ "platforms": {
+  "bluesky": {
+   "after": "2027-01-01T18:05:00+05:30",
+   "text": "62 of 100 people who work with Java say their company already builds AI with it. Only 6 of 100 open Java jobs ask for AI.\n\nThis video follows one Java developer through a small Spring project. Four weekends, and something breaks on each of them."
+  }
+ }
+}
